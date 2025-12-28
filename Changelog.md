@@ -1,3 +1,6 @@
+# 1.0.0 b90
+- Added latency monitoring (Smokeping style). It is now possible to add any ip address to latency monitoring. If the ip address is on an interface that is part of a Connection to another device, then the connection will flash, and switch to a dash, dotted pattern when packet loss is detected on the ip address.
+  
 # 1.0.0 b83
 - Fixed extending historical logging for other than 24h
 - Moved Custom link speed to top of page.
