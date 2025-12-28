@@ -1,5 +1,6 @@
 # 1.0.0 b83
 - Fixed extending historical logging for other than 24h
+- Moved Custom link speed to top of page.
 
 # 1.0.0 b82
 - Changed Utilization calculation for wifi and custom links.
