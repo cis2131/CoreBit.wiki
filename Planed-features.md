@@ -1,8 +1,8 @@
 The following features are in the work, and will be added in upcoming releases.
 
-- Custom drawing elements, like Text and boxes.
-- ICMP monitoring (For latency / packet loss).
-- Letsencrypt certificate for accessing CoreBit secure.
-- More login options, including 2FA
-- Function to select several devices, and move them together.
-- 
+- [ ] Custom drawing elements, like Text and boxes.
+- [ ] ICMP monitoring (For latency / packet loss).
+- [ ] Letsencrypt certificate for accessing CoreBit secure.
+- [ ] More login options, including 2FA
+- [ ] Function to select several devices, and move them together.
+ 
