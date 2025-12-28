@@ -1,3 +1,7 @@
+# 1.0.0 b91
+- Fixed logs on devices going from online to stale on every poll.
+- Added placeholder device type, for Internet, Remote network etc.
+
 # 1.0.0 b90
 - Added latency monitoring (Smokeping style). It is now possible to add any ip address to latency monitoring. If the ip address is on an interface that is part of a Connection to another device, then the connection will flash, and switch to a dash, dotted pattern when packet loss is detected on the ip address.
   
