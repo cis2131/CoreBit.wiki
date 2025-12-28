@@ -10,4 +10,4 @@ Following features are wished by testers, and might be added in future releases.
 - [ ] Clone a device.
 - [ ] Add an obfuscate feature to share images.
 - [ ] Simpler access to traffic charts.
- 
+- [ ] Function to filter out interfaces based on text, or regex
