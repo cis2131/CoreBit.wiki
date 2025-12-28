@@ -5,4 +5,4 @@ The following features are in the work, and will be added in upcoming releases.
 - [ ] Letsencrypt certificate for accessing CoreBit secure.
 - [ ] More login options, including 2FA
 - [ ] Function to select several devices, and move them together.
- 
+- [ ] Docker version of CoreBit
