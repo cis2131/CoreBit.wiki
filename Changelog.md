@@ -1,3 +1,6 @@
+# 1.0.0 b69
+- Fixed a bug that showed placeholder devices as down.
+
 # 1.0.0 b95
 - Fixed duplicate interfaces on some devices.
 - Fixes duplicated vm guests on proxmox nodes.
