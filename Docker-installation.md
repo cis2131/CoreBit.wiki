@@ -159,6 +159,42 @@ docker compose up -d
 
 ---
 
+## Example .env file
+```
+# CoreBit Network Manager - Docker Environment Configuration
+# Copy this file to .env before running docker compose
+
+#===============================================================================
+# Application Settings
+#===============================================================================
+# Port to expose the application on (default: 3000)
+APP_PORT=3000
+
+#===============================================================================
+# Database Settings
+#===============================================================================
+# PostgreSQL credentials - change in production!
+POSTGRES_USER=corebit
+POSTGRES_PASSWORD=corebit123
+POSTGRES_DB=corebit
+# Database port exposed on host (default: 5433 to avoid conflicts)
+DB_PORT=5433
+
+#===============================================================================
+# Security Settings
+#===============================================================================
+# Session secret - CHANGE THIS IN PRODUCTION!
+# Generate with: openssl rand -base64 32
+SESSION_SECRET=please-change-this-secret-in-production
+
+#===============================================================================
+# Optional: Admin Password Recovery
+#===============================================================================
+# Uncomment to reset admin password on next startup
+# ADMIN_RECOVERY_SECRET=your-recovery-secret
+# ADMIN_RECOVERY_PASSWORD=new-admin-password
+```
+
 ## Support
 
 Issues: https://github.com/cis2141/CoreBit/issues
