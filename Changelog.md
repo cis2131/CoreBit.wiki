@@ -1,3 +1,7 @@
+# 1.0.0 b95
+- Fixed duplicate interfaces on some devices.
+- Fixes duplicated vm guests on proxmox nodes.
+
 # 1.0.0 b92
 - Fixed displaying of custom added snmp OID's
 
