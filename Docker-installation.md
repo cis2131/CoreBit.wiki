@@ -197,4 +197,4 @@ SESSION_SECRET=please-change-this-secret-in-production
 
 ## Support
 
-Issues: https://github.com/cis2141/CoreBit/issues
+Issues: https://github.com/cis2131/CoreBit/issues
