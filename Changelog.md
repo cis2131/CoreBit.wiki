@@ -1,3 +1,6 @@
+# 1.0.0 b92
+- Fixed displaying of custom added snmp OID's
+
 # 1.0.0 b91
 - Fixed logs on devices going from online to stale on every poll.
 - Added placeholder device type, for Internet, Remote network etc.
