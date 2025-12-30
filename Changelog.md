@@ -1,3 +1,7 @@
+# 1.0.0 b100
+- Added fping to docker image.
+- Simplified database configuration in docker compose.
+
 # 1.0.0 b98
 - Fixed flipped graphs in historical view.
 
