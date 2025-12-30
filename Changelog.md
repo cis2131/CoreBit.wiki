@@ -1,4 +1,7 @@
-# 1.0.0 b69
+# 1.0.0 b98
+- Fixed flipped graphs in historical view.
+
+# 1.0.0 b96
 - Fixed a bug that showed placeholder devices as down.
 
 # 1.0.0 b95
