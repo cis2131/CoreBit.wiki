@@ -11,3 +11,4 @@ The following features are in the work, and will be added in upcoming releases.
 - [ ] Fix long names in device list
 - [ ] Fix required fields on Add device.
 - [ ] Add fping to docker image.
+- [ ] Add test notification to general notification settings.
