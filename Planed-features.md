@@ -9,3 +9,4 @@ The following features are in the work, and will be added in upcoming releases.
 - [ ] Add support for selfsigned certificates on mikrotik API
 - [ ] Add more timezones.
 - [ ] Fix long names in device list
+- [ ] Fix required fields on Add device.
