@@ -1,3 +1,9 @@
+# 1.0.0 b102
+- Added 100M linktype
+- Added line properties to Custom link.
+- Updated db settings in docker to 127.0.0.1
+- Fixed missing device type for Prometheus Node exporter hosts when added trough scan.
+
 # 1.0.0 b101
 - Fixed wrong eth0 interface being added to devices.
 
