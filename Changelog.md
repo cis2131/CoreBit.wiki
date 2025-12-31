@@ -1,3 +1,6 @@
+# 1.0.0 b101
+- Fixed wrong eth0 interface being added to devices.
+
 # 1.0.0 b100
 - Added fping to docker image.
 - Simplified database configuration in docker compose.
