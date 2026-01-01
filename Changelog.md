@@ -1,3 +1,7 @@
+# 1.0.0 b106
+- Added option to lock a Box or a text, so it can't be moved.
+- Compacting top menu a bit.
+
 # 1.0.0 b105
 - Added resize of boxes by dragging in the corners.
 
