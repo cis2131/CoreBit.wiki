@@ -1,4 +1,7 @@
-# 10.0.0 b104
+# 1.0.0 b105
+- Added resize of boxes by dragging in the corners.
+
+# 1.0.0 b104
 - Added design elements in form of Boxes and text, that can be added to the mpas.
 - Added more design features to Maps, in form of Background color, grid visibility.
 - Added lock function to maps, to avoid unintended moving of devices.
