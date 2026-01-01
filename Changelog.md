@@ -1,3 +1,11 @@
+# 10.0.0 b104
+- Added design elements in form of Boxes and text, that can be added to the mpas.
+- Added more design features to Maps, in form of Background color, grid visibility.
+- Added lock function to maps, to avoid unintended moving of devices.
+- Improved backup.
+- Fixed build in health function in Docker image
+- Extended device properties width, to allow more rom for device information.
+
 # 1.0.0 b102
 - Added 100M linktype
 - Added line properties to Custom link.
