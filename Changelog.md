@@ -1,3 +1,13 @@
+# 1.0.0 b118
+- Added feature to move device to front when hovered upon in geo map view.
+- Added better markers to Geo maps.
+- Added links to submaps with indication if a device on a submap is down.
+- Added new indication to map grouping to show if a device in a group links to a maps with downed devices
+- Added backend monitoring and statistics.
+
+# 1.0.0 b107
+- Added geographical map view.
+
 # 1.0.0 b106
 - Added option to lock a Box or a text, so it can't be moved.
 - Compacting top menu a bit.
