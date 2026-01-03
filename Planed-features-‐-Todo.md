@@ -14,3 +14,4 @@ The following features are in the work, and will be added in upcoming releases.
 - [ ] Add test notification to general notification settings.
 - [ ] Extend snmpwalk with OID discovery feature
 - [ ] Fix, Bandwidth labels can be placed behind devices.
+- [ ] Auto select link type based on interface types.
