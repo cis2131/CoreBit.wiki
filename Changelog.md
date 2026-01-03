@@ -1,3 +1,7 @@
+# 1.0.0 b123
+- Improved polling speed (Can now probe 325 mikrotik devices in about 15 seconds, with a threadcount at 125).
+- Added option to disable API retry for Mikrotik api (Specially for older firmware, of if other solutions polls the device api) -This was default before, and disabled now. So if you experience timeouts with Mikrotik api, enable this in the settings.
+
 # 1.0.0 b119
 - Added setting for marker types in Geo view.
 - Map now saves last place, and zoom level, when changing maps.
