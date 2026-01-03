@@ -11,6 +11,7 @@ Following features are wished by testers, and might be added in future releases.
 - [ ] Add an obfuscate feature to share images.
 - [ ] Simpler access to traffic charts.
 - [ ] Function to filter out interfaces based on text, or regex
-- [ ] Add 100 Mbit link type.
-- [ ] Protect unwanted movement of devices.
+- [x] Add 100 Mbit link type.
+- [x] Protect unwanted movement of devices.
 - [ ] Protect deletion of maps.
+- [ ] Support import of devices.
