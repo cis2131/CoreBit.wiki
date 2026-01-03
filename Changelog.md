@@ -1,3 +1,7 @@
+# 1.0.0 b119
+- Added setting for marker types in Geo view.
+- Map now saves last place, and zoom level, when changing maps.
+
 # 1.0.0 b118
 - Added feature to move device to front when hovered upon in geo map view.
 - Added better markers to Geo maps.
