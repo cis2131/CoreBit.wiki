@@ -1,3 +1,7 @@
+# 1.0.0 b127
+- Added a variable system for tekst and Notifications. It is now possible tho select metrics from devices, or system values.
+- Added styling to texts, so it can be used as a text area.
+
 # 1.0.0 b124
 - Added option to not send notifications when device goes from stale to online.
 - Added test button to global notification channels
