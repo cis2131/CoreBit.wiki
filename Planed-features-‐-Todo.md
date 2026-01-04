@@ -11,7 +11,7 @@ The following features are in the work, and will be added in upcoming releases.
 - [ ] Fix long names in device list
 - [ ] Fix required fields on Add device.
 - [x] Add fping to docker image.
-- [ ] Add test notification to general notification settings.
+- [x] Add test notification to general notification settings.
 - [ ] Extend snmpwalk with OID discovery feature
 - [ ] Fix, Bandwidth labels can be placed behind devices.
 - [ ] Auto select link type based on interface types.
