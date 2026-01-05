@@ -1,3 +1,7 @@
+# 1.0.0 b131
+- Fixed problem when deleting a device in offline state.
+- Fixed labels not placed on line path, then usiog curved lines in Geo Map
+
 # 1.0.0 b130
 - Added full clock functionality to text boxes.
 - Added full timezone lists to all timezone settings.
