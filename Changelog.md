@@ -1,3 +1,6 @@
+# 1.0.0 b132
+- Added multi select of devices, to move groups of devices at the same time.
+
 # 1.0.0 b131
 - Fixed problem when deleting a device in offline state.
 - Fixed labels not placed on line path, then usiog curved lines in Geo Map
