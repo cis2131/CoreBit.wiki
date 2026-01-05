@@ -4,7 +4,7 @@ The following features are in the work, and will be added in upcoming releases.
 - [x] ICMP monitoring (For latency / packet loss).
 - [ ] Letsencrypt certificate for accessing CoreBit secure.
 - [ ] More login options, including 2FA
-- [ ] Function to select several devices, and move them together.
+- [x] Function to select several devices, and move them together.
 - [x] Docker version of CoreBit
 - [ ] Add support for selfsigned certificates on mikrotik API
 - [ ] Add more timezones.
