@@ -15,3 +15,4 @@ The following features are in the work, and will be added in upcoming releases.
 - [ ] Extend snmpwalk with OID discovery feature
 - [ ] Fix, Bandwidth labels can be placed behind devices.
 - [ ] Auto select link type based on interface types.
+- [ ] Feature to acknowledge alarms. 
