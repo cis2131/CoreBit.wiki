@@ -1,4 +1,4 @@
-# 1.0.0 b128
+# 1.0.0 b130
 - Added full clock functionality to text boxes.
 - Added full timezone lists to all timezone settings.
 
