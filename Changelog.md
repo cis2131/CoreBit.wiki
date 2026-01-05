@@ -1,3 +1,7 @@
+# 1.0.0 b128
+- Added full clock functionality to text boxes.
+- Added full timezone lists to all timezone settings.
+
 # 1.0.0 b127
 - Added a variable system for tekst and Notifications. It is now possible tho select metrics from devices, or system values.
 - Added styling to texts, so it can be used as a text area.
