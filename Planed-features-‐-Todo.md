@@ -7,7 +7,7 @@ The following features are in the work, and will be added in upcoming releases.
 - [x] Function to select several devices, and move them together.
 - [x] Docker version of CoreBit
 - [ ] Add support for selfsigned certificates on mikrotik API
-- [ ] Add more timezones.
+- [x] Add more timezones.
 - [ ] Fix long names in device list
 - [ ] Fix required fields on Add device.
 - [x] Add fping to docker image.
