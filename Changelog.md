@@ -1,3 +1,7 @@
+# 1.0.0 b134
+- Fixed false alarm notifications for devices that was already down.
+- Fixed broken properties pane for text and box. (Removed function to have more than one panel open at a time, it was only a good idea on paper).
+
 # 1.0.0 b132
 - Added multi select of devices, to move groups of devices at the same time.
 
