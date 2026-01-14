@@ -1,3 +1,13 @@
+# 1.0.0 b170 (Comulated versions)
+- Improved system backup and restore.
+- added polling time to devices.
+- Added variables to placeholders.
+- Fixed so ping only devices now respects failure count settings.
+- Latency graphs now show packet loss more clear.
+- Notifications are now logged to eventlog.
+- Better handling of prometheus vs. snmp devices.
+- Fixed timezone in eventlog and graphs.
+
 # 1.0.0 b134
 - Fixed false alarm notifications for devices that was already down.
 - Fixed broken properties pane for text and box. (Removed function to have more than one panel open at a time, it was only a good idea on paper).
