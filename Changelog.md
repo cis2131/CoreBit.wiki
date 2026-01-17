@@ -1,3 +1,6 @@
+# 1.0.0 b200
+- Improved restore when restoring from server side backup.
+
 # 1.0.0 b198
 - Added link to historical bandwidth graphs from label on links.
 
