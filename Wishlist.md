@@ -9,7 +9,7 @@ Following features are wished by testers, and might be added in future releases.
 - [ ] Make the device properties window resizeable.
 - [ ] Clone a device.
 - [ ] Add an obfuscate feature to share images.
-- [ ] Simpler access to traffic charts.
+- [x] Simpler access to traffic charts.
 - [ ] Function to filter out interfaces based on text, or regex
 - [x] Add 100 Mbit link type.
 - [x] Protect unwanted movement of devices.
