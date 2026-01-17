@@ -1,5 +1,9 @@
+# 1.0.0 b197
+- Added device stacking feature, so devices can be placed in a stack. This can be used for servers with several devices like node_exporter, and iLO, or stacking multiple switches together to one device (eg. Fabric or similar).
+- Added mac address retrieval for interfaces from SNMP (Where supported), node_exporter and mikrotik devices.
+
 # 1.0.0 b185
-- Added support for HP iLO, vitals can now be polled from the iLO service. (It currently works as separate device)
+- Added support for redfish protocol (Tested on HP iLO), vitals can now be polled from the iLO service. (It currently works as separate device)
 - Fixed too small int type for Historical bandwidth logging. (If updater fails to modify database scheme, fix database manually with:
 psql -h localhost -U corebit -d corebit -c "ALTER TABLE connection_bandwidth_history ALTER COLUMN in_bytes_per_sec TYPE bigint, ALTER COLUMN out_bytes_per_sec TYPE bigint;"
 (Replace username, and database name as needed)
