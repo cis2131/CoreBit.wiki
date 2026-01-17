@@ -19,4 +19,3 @@ Following features are wished by testers, and might be added in future releases.
 - [ ] Counter of unseen notifications per device
 - [ ] Counter for amount of unseen events/notifications 
 - [ ] Ability to customize background color on devices.
-- [ ] 
