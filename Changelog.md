@@ -1,3 +1,6 @@
+# 1.0.0 b198
+- Added link to historical bandwidth graphs from label on links.
+
 # 1.0.0 b197
 - Added device stacking feature (Still experimental), so devices can be placed in a stack. This can be used for servers with several devices like node_exporter, and iLO, or stacking multiple switches together to one device (eg. Fabric or similar). Note that device stacks are global across maps.
 - Added mac address retrieval for interfaces from SNMP (Where supported), node_exporter and mikrotik devices.
