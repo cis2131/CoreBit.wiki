@@ -15,3 +15,8 @@ Following features are wished by testers, and might be added in future releases.
 - [x] Protect unwanted movement of devices.
 - [ ] Protect deletion of maps.
 - [ ] Support import of devices.
+- [ ] API
+- [ ] Counter of unseen notifications per device
+- [ ] Counter for amount of unseen events/notifications 
+- [ ] Ability to customize background color on devices.
+- [ ] 
