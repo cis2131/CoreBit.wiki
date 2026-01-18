@@ -6,7 +6,7 @@ Following features are wished by testers, and might be added in future releases.
 - [ ] Rename on-duty schedule to just Duty Schedule in British English.
 - [ ] Add an option to add all devices to a map on completion of scanning.
 - [ ] Add an option to add all devices from the left menu to a map.
-- [ ] Make the device properties window resizeable.
+- [x] Make the device properties window resizeable.
 - [ ] Clone a device.
 - [ ] Add an obfuscate feature to share images.
 - [x] Simpler access to traffic charts.
@@ -18,4 +18,4 @@ Following features are wished by testers, and might be added in future releases.
 - [ ] API
 - [ ] Counter of unseen notifications per device
 - [ ] Counter for amount of unseen events/notifications 
-- [ ] Ability to customize background color on devices.
+- [x] Ability to customize background color on devices.
