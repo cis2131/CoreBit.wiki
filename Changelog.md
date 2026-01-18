@@ -1,3 +1,7 @@
+# 1.0.0 b206
+- Added Device designer, It is now possible to change the colors etc. of devices.
+- Added Links designer, so included connections can be modified, and new can be added.
+
 # 1.0.0 b201
 - Optimized left bar layout, and fixed problem with long names.
 
