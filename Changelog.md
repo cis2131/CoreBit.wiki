@@ -1,3 +1,6 @@
+# 1.0.0 b201
+- Optimized left bar layout, and fixed problem with long names.
+
 # 1.0.0 b200
 - Improved restore when restoring from server side backup.
 
