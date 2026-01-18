@@ -8,7 +8,7 @@ The following features are in the work, and will be added in upcoming releases.
 - [x] Docker version of CoreBit
 - [ ] Add support for selfsigned certificates on mikrotik API
 - [x] Add more timezones.
-- [ ] Fix long names in device list
+- [x] Fix long names in device list
 - [ ] Fix required fields on Add device.
 - [x] Add fping to docker image.
 - [x] Add test notification to general notification settings.
