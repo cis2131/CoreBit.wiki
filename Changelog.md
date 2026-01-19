@@ -1,3 +1,9 @@
+# 1.0.0 b215
+- Added at a glance view to devices.
+- Added counters for maps (Devices, online offline etc).
+- Fixed bandwidth labels, so they are placed on top of devices.
+- Fixed bug when creating connections.
+
 # 1.0.0 b206
 - Added Device designer, It is now possible to change the colors etc. of devices.
 - Added Links designer, so included connections can be modified, and new can be added.
