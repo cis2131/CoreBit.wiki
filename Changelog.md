@@ -1,3 +1,6 @@
+# 1.0.0 b216
+- Fixed missing updated on "At a glance content" for placeholders.
+
 # 1.0.0 b215
 - Added at a glance view to devices.
 - Added counters for maps (Devices, online offline etc).
