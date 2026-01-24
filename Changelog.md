@@ -1,3 +1,12 @@
+# 1.0.0 b228
+- Added 2FA login.
+- Added enhancements to security in general
+- Added change password functions to user.
+- Added Password complexity requirements.
+- Added "Public" dashboard mode (a map can now be made available without login in read only mode).
+- Fixed label positioning with closed sidebar.
+- Added Cluster mode to Proxmox connections to vm guests. (Used for hosts with HA / VRRP / keepalived etc.).
+
 # 1.0.0 b216
 - Fixed missing updated on "At a glance content" for placeholders.
 
