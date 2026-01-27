@@ -1,3 +1,8 @@
+# 1.0.0 b262 (Accumulated versions)
+- Added mac address table retrieval from switches (SWOS CRS, Generic SNMP devices).
+- Improved memory usage with many devices.
+- Improved cleanup of expired historical data.
+
 # 1.0.0 b228
 - Added 2FA login.
 - Added enhancements to security in general
@@ -39,7 +44,7 @@
 psql -h localhost -U corebit -d corebit -c "ALTER TABLE connection_bandwidth_history ALTER COLUMN in_bytes_per_sec TYPE bigint, ALTER COLUMN out_bytes_per_sec TYPE bigint;"
 (Replace username, and database name as needed)
 
-# 1.0.0 b170 (Comulated versions)
+# 1.0.0 b170 (Accumulated versions)
 - Improved system backup and restore.
 - added polling time to devices.
 - Added variables to placeholders.
