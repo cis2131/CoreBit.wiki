@@ -1,3 +1,8 @@
+# 1.0.0 b301
+- Added MIB file upload to settings. This file can be chosen when walking snmp in custom credential settings on a device. It is only tested on Mikrotik, and probably not that effective with devices that uses many MIB files.
+- Added auto connect function to map settings. If enabled, it will automatically draw connections to devices that matches based on device mac, and mac address tables.
+- When adding a connection, speed will automatically be set according to lowest interface speed in the connection.
+
 # 1.0.0 b262 (Accumulated versions)
 - Added mac address table retrieval from switches (SWOS CRS, Generic SNMP devices).
 - Improved memory usage with many devices.
