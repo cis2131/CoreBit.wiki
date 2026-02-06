@@ -1,3 +1,8 @@
+# 1.0.0 b317
+- Added full SNMP OID support, with function to import oid files.
+- Fixed missing values in "At a glance" from custom values.
+- Added quick edit, and delete of connections from device interfaces.
+
 # 1.0.0 b301
 - Added MIB file upload to settings. This file can be chosen when walking snmp in custom credential settings on a device. It is only tested on Mikrotik, and probably not that effective with devices that uses many MIB files.
 - Added auto connect function to map settings. If enabled, it will automatically draw connections to devices that matches based on device mac, and mac address tables.
