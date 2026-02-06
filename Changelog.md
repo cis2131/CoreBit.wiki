@@ -1,6 +1,6 @@
 # 1.0.0 b322
-- Extended possible history period to 90 days. (Please consider performance and storage need for large networks)
-- Added per device history depth override.
+- Extended possible Metrics history period to 90 days. (Please consider performance and storage need for large networks)
+- Added per device Metrics history depth override.
 
 # 1.0.0 b317
 - Added full SNMP OID support, with function to import oid files.
