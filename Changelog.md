@@ -1,3 +1,8 @@
+# 1.0.0 b344
+- Added virtuel / Physical indications on interfaces.
+- Added TimescaleDB option to metrics database, so it is possible to store metrics data up to 5 years.
+- Added per device metrics data depth override.
+
 # 1.0.0 b322
 - Extended possible Metrics history period to 90 days. (Please consider performance and storage need for large networks)
 - Added per device Metrics history depth override.
