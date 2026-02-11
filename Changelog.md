@@ -1,3 +1,10 @@
+# 1.0.0 b358
+- Fixed use of ipv6 and hostnames in credential profiles.
+- Made snmp browser wider.
+- Added SNMP metrics browser for Mikrotik credentials profiles.
+- Added SNMP browser for SNMP credential profiles.
+- Added Node exporter metrics browser to credentials profile.
+
 # 1.0.0 b344
 - Added virtuel / Physical indications on interfaces.
 - Added TimescaleDB option to metrics database, so it is possible to store metrics data up to 5 years.
