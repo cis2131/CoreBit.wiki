@@ -1,3 +1,12 @@
+# 1.0.0 b361
+- Added visual indication to monitored ports
+- Added access to interface settings from connection dot. 
+- Added notifications to interface status change.
+- Added notifications to interface speed change.
+- Changed Notification templates to be a global setting, instead of having to customize every channel.
+- Added better interface Opperstate detection.
+- Added interface linkstate logging.
+
 # 1.0.0 b358
 - Fixed use of ipv6 and hostnames in credential profiles.
 - Made snmp browser wider.
