@@ -16,6 +16,7 @@ Following features are wished by testers, and might be added in future releases.
 - [ ] Protect deletion of maps.
 - [ ] Support import of devices.
 - [ ] API
+- [ ] Support for OPNsense firewalls
 - [ ] Counter of unseen notifications per device
 - [ ] Counter for amount of unseen events/notifications 
 - [x] Ability to customize background color on devices.
