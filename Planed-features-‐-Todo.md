@@ -16,6 +16,7 @@ The following features are in the work, and will be added in upcoming releases.
 - [x] Fix, Bandwidth labels can be placed behind devices.
 - [x] Auto select link type based on interface types.
 - [ ] Feature to acknowledge alarms. 
-- [ ] Add notifications to Connections (link up/down and Bandwidth thresholds).
+- [x] Add notifications to Connections (link up/down)
+- [ ] Add notifications to Bandwidth thresholds.
 - [ ] Feature to update or delete ping monitoring on device change or delete.
 - [ ] Update device name if probed device name differs from entered at create time.
