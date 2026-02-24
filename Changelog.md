@@ -1,3 +1,8 @@
+# 1.0.0 b373
+- Added dynamic setting to Interfaces, so ip addresses are replaced instead of added to IPAM.
+- Added full Rest API
+- Added feature to import device documentation.
+
 # 1.0.0 b361
 - Added visual indication to monitored ports
 - Added access to interface settings from connection dot. 
