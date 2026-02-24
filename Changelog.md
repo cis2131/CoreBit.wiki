@@ -1,3 +1,8 @@
+# 1.0.0 b374
+- Added auto placement of devices that has coordinates when dragging to a Geo map.
+- Fixed a bug in global search.
+- Fixed a bug in Dynamic interface, where addresses was not removed from ipam.
+
 # 1.0.0 b373
 - Added dynamic setting to Interfaces, so ip addresses are replaced instead of added to IPAM.
 - Added full Rest API
