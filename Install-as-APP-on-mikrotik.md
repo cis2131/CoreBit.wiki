@@ -1,6 +1,6 @@
 To run CoreBit as Docker image on a Mikrotik device you can install it using the following script.
 
-`:global corebitinstall do={
+:global corebitinstall do={
     # container network defaults
     :local corebitserverippre "169.254.123"
     :local dockerbridge corebit
@@ -135,4 +135,4 @@ To run CoreBit as Docker image on a Mikrotik device you can install it using the
     # /container/print where name~"corebit-"
 }
 
-$corebitinstall`
+$corebitinstall
