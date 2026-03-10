@@ -1,3 +1,10 @@
+# 1.0.0 b390
+- Added rack elevation management to CoreBit.
+- Added ANSI/TIA-606-B compliant documentation format.
+- Added cable labeling option to connection
+- Improved scan modal to better include results.
+- Added extra images to documentation.
+
 # 1.0.0 b374
 - Added auto placement of devices that has coordinates when dragging to a Geo map.
 - Fixed a bug in global search.
