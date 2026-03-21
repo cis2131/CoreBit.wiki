@@ -1,3 +1,13 @@
+# 1.0.0 b448
+- Added connection reuse to iLO, to avoid spamming event logs.
+- Added probe interval to iLO
+- Added graphs to probing times in settings.
+- optimized ip address probing for ipv6
+- Redesigned IPAM, and added support for nested subnets and ipv6
+- Added Vlans to interfaces and added a new VLAN inventory browser.
+- Made packet loss more visible in ping graphs.
+- Added monitoring with backend server, so it is visible if backend goes down.
+
 # 1.0.0 b390
 - Added rack elevation management to CoreBit.
 - Added ANSI/TIA-606-B compliant documentation format.
