@@ -1,3 +1,7 @@
+# 1.0.0 b464
+- Added submap element to device types. 
+- Added the possibility to select any interface on a connection (Not just the source or target interface).
+
 # 1.0.0 b448
 - Added connection reuse to iLO, to avoid spamming event logs.
 - Added probe interval to iLO
