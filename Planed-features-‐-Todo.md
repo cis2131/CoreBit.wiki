@@ -18,5 +18,5 @@ The following features are in the work, and will be added in upcoming releases.
 - [ ] Feature to acknowledge alarms. 
 - [x] Add notifications to Connections (link up/down)
 - [ ] Add notifications to Bandwidth thresholds.
-- [ ] Feature to update or delete ping monitoring on device change or delete.
+- [x] Feature to update or delete ping monitoring on device change or delete.
 - [ ] Update device name if probed device name differs from entered at create time.
