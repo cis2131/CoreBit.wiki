@@ -2,7 +2,7 @@ Winbox4 for mac, does not support URI handler, so here is a simple wrapper to la
 
 It is a apple script, that launches winbox, and enters the address.
 
-Install it by running all below this line in a terminal:
+Install it by running all below in a terminal:
 
 ***
 ```
@@ -44,3 +44,9 @@ osacompile -o /Applications/CorebitWinboxHandler.app /tmp/corebit-winbox-handler
 xattr -dr com.apple.quarantine /Applications/CorebitWinboxHandler.app 2>/dev/null || true
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/CorebitWinboxHandler.app
 ```
+After that, go to settings / Security / Accessibility and add CoreBitWinboxHandler.app to the list.
+Then go to apps, and open the app CoreBitWinboxHandler. It will not do anything, but it has to be run to enable the URI scheme.
+If you get any security warnings, then allow it.
+Now, you can use the type Winbox (CoreBit) in Connections i CoreBit to open winbox.
+
+The script can easily be modified to do more, like enter a password, and press enter. Feel free to modify it.
