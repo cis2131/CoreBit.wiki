@@ -1,5 +1,8 @@
+# 1.0.0 b500
+- Added email to notification methods.
+
 # 1.0.0 b492
-- Added connection management, to have easy management access to devices. It uses browser URI scheme to open terminals, winbox rdp and browser.
+- Added connection management, to gain easy management access to devices. It uses browser URI scheme to open terminals, winbox rdp and browser.
 - Added tunnel function, so managers don't need to have direct access to the devices. CoreBit creates a dynamic tunnel to the device upon access, and automatically closes it again when not used (See disclaimer in settings).
 
 # 1.0.0 b464
