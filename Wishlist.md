@@ -13,9 +13,9 @@ Following features are wished by testers, and might be added in future releases.
 - [ ] Function to filter out interfaces based on text, or regex
 - [x] Add 100 Mbit link type.
 - [x] Protect unwanted movement of devices.
-- [ ] Protect deletion of maps.
-- [ ] Support import of devices.
-- [ ] API
+- [x] Protect deletion of maps.
+- [x] Support import of devices.
+- [x] API
 - [ ] Support for OPNsense firewalls
 - [ ] Counter of unseen notifications per device
 - [ ] Counter for amount of unseen events/notifications 
