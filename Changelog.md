@@ -1,3 +1,8 @@
+# 1.0.0 b536
+- Fixed "Other user made changes" message when connections opdated by system.
+- Initial support for plugin system (More details later).
+- Added vmware support
+
 # 1.0.0 b500
 - Added email to notification methods.
 
