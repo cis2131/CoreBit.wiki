@@ -2,6 +2,9 @@
 - Fixed "Other user made changes" message when connections opdated by system.
 - Initial support for plugin system (More details later).
 - Added vmware support
+- Added api key per user
+- Added user safe vault storage to use with upcoming companion app.
+- Added detailed device list and search function.
 
 # 1.0.0 b500
 - Added email to notification methods.
