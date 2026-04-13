@@ -1,3 +1,4 @@
+## Disregard this, a companion app is in the work, to support this...
 Winbox4 for mac, does not support URI handler, so here is a simple wrapper to launch winbox, and pre-fill ip address and port.
 
 It is a apple script, that launches winbox, and enters the address.
