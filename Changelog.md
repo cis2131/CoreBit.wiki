@@ -1,3 +1,7 @@
+# 1.0.0 b549
+- Added Chart and Gauge elements. They can be freely placed on any Map (Except Geo map), and can display any metrics. Bandwidth charts require  a connection with enabled bandwidth monitoring.
+- Added new Sound notification option to users alert list. Sound notification will be played to the user in the browser, if logged in.
+
 # 1.0.0 b536
 - Fixed "Other user made changes" message when connections opdated by system.
 - Initial support for plugin system (More details later).
