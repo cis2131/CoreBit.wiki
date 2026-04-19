@@ -1,6 +1,6 @@
 Following features are wished by testers, and might be added in future releases.
 
-- [ ] Audible alarms
+- [x] Audible alarms
 - [ ] Running commands on Mikrotik devices based on specific kriterias.
 - [ ] Update shift system to allow more shift methods.
 - [ ] Rename on-duty schedule to just Duty Schedule in British English.
