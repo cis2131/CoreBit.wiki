@@ -16,11 +16,11 @@ Following features are wished by testers, and might be added in future releases.
 - [x] Protect deletion of maps.
 - [x] Support import of devices.
 - [x] API
-- [ ] Support for OPNsense firewalls
+- [x] Support for OPNsense firewalls (Made with custom plugin)
 - [ ] Counter of unseen notifications per device
 - [ ] Counter for amount of unseen events/notifications 
 - [x] Ability to customize background color on devices.
 - [ ] Default map settings like background color.
 - [ ] Background colors for Dark and light theme.
 - [ ] Combine SNMP polling with Prometheus node exporter.
-- [ ] Load metrics from remote prometheus server via promql 
+- [x] Load metrics from remote prometheus server via promql 
