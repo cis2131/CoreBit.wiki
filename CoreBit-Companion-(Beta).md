@@ -14,7 +14,7 @@ The apps for windows and mac can be downloaded here:
 
 [Mac](https://licensing.corebit.ease.dk/companion/CoreBit_Companion-0.1.0-universal.dmg)
 
-[Windows](https://licensing.corebit.ease.dk/companion/https://licensing.corebit.ease.dk/companion/CoreBit_Companion_Setup_010.exe)
+[Windows](https://licensing.corebit.ease.dk/companion/CoreBit_Companion_Setup_010.exe)
 
 The apps are in Beta, so they are not signed yet, so if you can't live with that, you will have to wait for final release.
 
