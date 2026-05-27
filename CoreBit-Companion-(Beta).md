@@ -24,7 +24,7 @@ Use the "Enable secure credential sync for this workspace" to generate a secure 
 When configured you can set an encryption key for the vault. This key needs to be used on all computers that needs access to the vault.
 Passphrase can't be recovered, if you forget the key, the vault is lost forever.
 
-In the settings menu, ypu can configure path to winbox, if not in path, and you can choose to use Comapanion build in SSH client (Works on both Windows and Mac)
+In the settings menu, you can configure path to winbox, if not in path, and you can choose to use Comapanion build in SSH client (Works on both Windows and Mac)
 
 # Encryption in CoreBit Companion
 
