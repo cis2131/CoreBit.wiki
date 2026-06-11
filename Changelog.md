@@ -1,5 +1,5 @@
 # 1.0.0 b626
-- Addes Multi select variables, when building "At a glance content" and notification profiles.
+- Added Multi select variables, when building "At a glance content" and notification profiles.
 - Added Winbox protocol. It is now possible to retrieve data from Mikrotik devices, using real winbox protocol, like The dude does.
 - Added Calculated Metrics to custom credentials.
 - Added notifications to custom metrics values.
