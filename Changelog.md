@@ -1,3 +1,12 @@
+# 1.0.0 b626
+- Addes Multi select variables, when building "At a glance content" and notification profiles.
+- Added Winbox protocol. It is now possible to retrieve data from Mikrotik devices, using real winbox protocol, like The dude does.
+- Added Calculated Metrics to custom credentials.
+- Added notifications to custom metrics values.
+- Added Annotation overlay to canvas, so it is possible to sketch on top of maps.
+- Added initial probe monitoring to devices, allowing for monitoring of Ports SSL certificates, web services etc.
+- Added Notifications to probe monitoring.
+
 # 1.0.0 b549
 - Added Chart and Gauge elements. They can be freely placed on any Map (Except Geo map), and can display any metrics. Bandwidth charts require  a connection with enabled bandwidth monitoring.
 - Added new Sound notification option to users alert list. Sound notification will be played to the user in the browser, if logged in.
