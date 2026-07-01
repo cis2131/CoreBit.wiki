@@ -1,4 +1,10 @@
-# 1.0.0 b655
+# 1.0.0 b657
+- Fixed: only one map can be set as the startup default now. Previously more than one could be marked, and the wrong map could load on startup.
+- Added: filter and search in the device Interfaces list and the Connectivity tab — show Online, Offline or All, and search by name or description. Interfaces now also sort in natural order (e.g. 0/2 before 0/10).
+- Fixed: probe failures are now written to the Event Log with their error details, not only sent as a notification.
+- Fixed: a clearer message when an uploaded image is too large, and it appears in front of the dialog.
+
+# 1.0.0 b656
 - Added an optional 'Usage Statistics' in setting. Turn it on to share anonymous stats (CoreBit version, number of licensed devices, and performance averages — never device names, IPs, topology or credentials) and get +10 free devices while it's on.
 
 # 1.0.0 b641
