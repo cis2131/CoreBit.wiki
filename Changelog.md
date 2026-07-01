@@ -1,3 +1,6 @@
+# 1.0.0 b655
+- Added an optional 'Usage Statistics' in setting. Turn it on to share anonymous stats (CoreBit version, number of licensed devices, and performance averages — never device names, IPs, topology or credentials) and get +10 free devices while it's on.
+
 # 1.0.0 b641
 - Fixed backups failing on new installations
 - Fixed permission errors when uploading MIB files
