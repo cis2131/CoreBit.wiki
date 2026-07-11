@@ -10,7 +10,7 @@ Connections in CoreBit holds the type/protocol, but not passwords. Passwords can
 
 CoreBit Companion will attempt to log in directly to SSH, RDP or Winbox if possible. otherwise the password til be copied to users clipboard, so it can be pasted.
 
-The apps for windows and mac can be downloaded here:
+The apps for windows, mac and linux can be downloaded here:
 
 [Mac](https://licensing.corebit.ease.dk/companion/CoreBit_Companion-010-universal.dmg)
 
