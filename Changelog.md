@@ -1,3 +1,17 @@
+# 1.0.0 b668
+- AI assistant ("Ask your network"): ask about your network in plain language and get answers from live data. It investigates across devices, runs read-only checks (ping, traceroute, port checks, SNMP, live probes), knows the map you're viewing, reads each device's documentation notes, and links straight to the devices it mentions.
+- AI Reports: have the assistant write and save reports — security summaries, work plans (for example, steps to replace a server), or a write-up of what it found. Reports are kept on each device and on a new Reports page, and can be printed or saved as PDF.
+- Security Testing: run an authorized, non-destructive security scan of a device. It checks open ports, exposed databases and admin services, TLS/certificates, web issues, and known vulnerabilities — with links straight to the security advisory — then saves the findings as a report. Choose a full assessment or a custom request such as "scan port 80". Detection only: it never brute-forces, logs in, or changes the device.
+- The security scanner now checks every open web port (including plain HTTP on port 80), not just HTTPS.
+- Clearer message when the AI assistant hasn't been set up yet.
+- Reports and the security scan windows now scroll correctly, and print/PDF renders the formatted report.
+- Long reports now save reliably.
+
+Enterprise preview
+
+- Reports and Security Testing are planned Enterprise features. They are free for everyone (Free and Pro) through the end of August 2026. Any Pro license activated before then keeps access to these features after the Enterprise version launches.
+
+
 # 1.0.0 b657
 - Fixed: only one map can be set as the startup default now. Previously more than one could be marked, and the wrong map could load on startup.
 - Added: filter and search in the device Interfaces list and the Connectivity tab — show Online, Offline or All, and search by name or description. Interfaces now also sort in natural order (e.g. 0/2 before 0/10).
