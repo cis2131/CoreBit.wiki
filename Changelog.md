@@ -1,3 +1,12 @@
+# 1.0.0 b670
+- Custom fields: define your own device fields with a name and type (Text, Number, Yes/No, Date, URL, or a Select list). A field is global — define it once and it applies to every device, so it stays consistent in search. Add one directly from a device, or manage them in Settings → Custom Fields.
+- Per-device address: each device now has Address, City, Postal code and Country fields in its Site & Location section — handy when every device sits at a different address.
+- Tags: simple grouping labels on devices (for example, to separate devices from different owners at a shared site).
+- Device Inventory now searches and filters across all of it: device type, tags, address (city/country) and custom-field values.
+- Restore now shows a clear message when a reverse proxy (e.g. nginx) rejects a large backup upload as "too large" (HTTP 413), instead of raw server output.
+- Fixed a case where two app instances started on the same port could serve inconsistent data.
+- The Enterprise preview badge now states these features are free for everyone (Free and Pro) through the end of August 2026.
+
 # 1.0.0 b668
 - AI assistant ("Ask your network"): ask about your network in plain language and get answers from live data. It investigates across devices, runs read-only checks (ping, traceroute, port checks, SNMP, live probes), knows the map you're viewing, reads each device's documentation notes, and links straight to the devices it mentions.
 - AI Reports: have the assistant write and save reports — security summaries, work plans (for example, steps to replace a server), or a write-up of what it found. Reports are kept on each device and on a new Reports page, and can be printed or saved as PDF.
