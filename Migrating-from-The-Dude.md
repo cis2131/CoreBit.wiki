@@ -1,14 +1,26 @@
-> **Requires CoreBit build 665 (b665) or later.** The bulk import endpoints (`POST /api/placements/batch`, `POST /api/connections/batch`) and their Swagger docs ship in b665+. The single-item `POST /api/placements` / `POST /api/connections` also work on earlier builds, but the reference importer below relies on the bulk endpoints — update to **b665+** before migrating.
-
 # Migrating from MikroTik "The Dude" to CoreBit
 
-CoreBit doesn't parse The Dude's native database directly (it's a proprietary
-`dude.db` binary). Instead, migration is a two-step process:
+> **Requires CoreBit build 665 (b665) or later.** The bulk import endpoints (`POST /api/placements/batch`, `POST /api/connections/batch`) and their Swagger docs ship in b665+. The single-item `POST /api/placements` / `POST /api/connections` also work on earlier builds, but the reference importer below relies on the bulk endpoints — update to **b665+** before migrating.
+
+> **Easiest path — in-app importer.** CoreBit now parses The Dude's native
+> `dude.db` directly. Go to **Settings → CSV Import → Import from The Dude (.db)**,
+> upload your `dude.db`, review the preview, and commit. It imports maps, devices
+> (IP, type, custom fields), placements and links, and can optionally import the
+> **WinBox logins** stored on MikroTik devices — either as shared credential
+> profiles or as per-device custom credentials (see §6). The rest of this document
+> covers the **scripted/JSON path**, useful for custom transforms or automation.
+
+CoreBit can also import from a normalized JSON file (proprietary `dude.db` aside).
+The scripted migration is a two-step process:
 
 1. **Export your Dude topology into a normalized JSON file** (format below).
-2. **Run the reference importer** (`scripts/import-dude.mjs`), which creates the
+2. **Run the reference importer** (`import-dude.mjs`), which creates the
    maps, devices, placements and connections in CoreBit via the REST API — in the
    right order, mapping your source ids to CoreBit ids.
+
+Download the importer here:
+**https://licensing.corebit.ease.dk/companion/import-dude.mjs** — it's a single
+dependency-free Node script (needs Node 18+); save it next to your `topology.json`.
 
 This turns a multi-day manual redraw into a scripted import.
 
@@ -89,7 +101,7 @@ what it would create, without making any changes:
 ```bash
 COREBIT_URL=https://corebit.example.com \
 COREBIT_API_KEY=<readwrite personal key> \
-  node scripts/import-dude.mjs topology.json --dry-run
+  node import-dude.mjs topology.json --dry-run
 ```
 
 Then run for real (drop `--dry-run`):
@@ -97,7 +109,7 @@ Then run for real (drop `--dry-run`):
 ```bash
 COREBIT_URL=https://corebit.example.com \
 COREBIT_API_KEY=<readwrite personal key> \
-  node scripts/import-dude.mjs topology.json
+  node import-dude.mjs topology.json
 ```
 
 It runs in order — maps → devices → placements → connections — and prints a
@@ -119,14 +131,49 @@ So you can fix your JSON and run again — only the missing pieces get added.
 
 ---
 
-## 5. Limitations (v1)
+## 5. Limitations (JSON path)
 
-- No native `dude.db` parser — you produce the normalized JSON (see the note at
-  the top). Community `dude.db` parsers can emit this format.
+- The JSON/scripted path imports topology only (maps, devices, placements,
+  connections + cable docs). For credentials, use the in-app `dude.db` importer
+  (§6) — the JSON path leaves monitoring/probes/credentials/notifications to be
+  configured in CoreBit after import.
 - Connections aren't de-duplicated server-side, so avoid listing the same link
   twice in one file (or clear the map first).
-- Only topology is imported (maps, devices, placements, connections + cable docs).
-  Monitoring/probes/credentials/notifications are configured in CoreBit after import.
+
+---
+
+## 6. WinBox credentials (in-app `dude.db` importer)
+
+The Dude stores a RouterOS login (username/password) on each MikroTik device.
+When you upload a `dude.db` through **Settings → CSV Import → Import from The
+Dude (.db)**, the preview reports how many MikroTik devices carry a WinBox login
+and how many **distinct** login sets exist, then offers three choices:
+
+- **Create credential profiles** — CoreBit de-duplicates the logins and creates
+  **one shared MikroTik/WinBox credential profile per distinct login** (transport
+  `winbox`, port `8291`), then assigns it as each device's primary profile. Best
+  when a handful of logins are reused across many devices. The profiles are named
+  **`Dude WinBox 1`, `Dude WinBox 2`, …** (numbered in order of discovery) — rename
+  them afterwards in **Settings → Credential Profiles**. A profile whose login
+  already matches an existing one is reused instead of duplicated, so re-imports
+  don't pile up.
+- **Set custom credentials per device** — writes each device's own WinBox login
+  directly into its `customCredentials` (transport `winbox`, port `8291`). Best
+  when every device has a different login.
+- **Don't import** — skip logins entirely.
+
+Credentials are decoded **server-side only**; passwords are never returned to the
+browser — the preview shows counts, not secrets. If a MikroTik device also matched
+an SNMP profile, "Create credential profiles" keeps the WinBox profile as primary
+and attaches the SNMP profile as a secondary so SNMP polling still works.
+
+### A note on links and interfaces
+
+Links are imported as plain **device-to-device connections with no interface/port
+assignments**. The Dude doesn't tie its links to specific interfaces, so there's
+nothing to carry over. Interface/port details are discovered by CoreBit once a
+device is **online and probed** — after that you can assign the source/target
+ports on each link in the connection's properties.
 
 ---
 
