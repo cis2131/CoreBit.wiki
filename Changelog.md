@@ -1,3 +1,18 @@
+# 1.0.0 b679
+- Traffic-flow animation on connections: turn it on for any monitored link (Connection properties → Monitor Interface) and a soft light glides along the line — one for each direction — at a speed that reflects how busy the link is. Up and down move at speeds proportional to their traffic, so you can see at a glance which way the link is loaded. Works on both the canvas and the geo map, and the line keeps its normal Link-Types colour.
+- Status view element for maps: drop a live status panel onto a map, like the one in the top bar — a colour summary across the top and a list of devices in an alert state below. Choose between only this map's devices or all alarms, pick a view mode, and see the latest events. Same styling options as the other widgets.
+- Export your inventory to CSV: the Device Inventory now has an Export button that downloads exactly the rows you've filtered and sorted — including your custom fields — ready to open in Excel or Google Sheets.
+- Device inventory: reworked with three view modes, more columns, automatic operating-system detection, and CSV export.
+- The map "Draw" menu is now called "Elements", since many of the items aren't really drawing tools.
+- The paid plan is now called "Business" (previously "Pro") — the same unlimited-device licence, with a clearer name alongside the upcoming Enterprise edition. Existing licences keep working unchanged.
+- Fixed SNMPv3 devices using DES encryption failing to poll on newer systems (OpenSSL 3). DES is enabled automatically again, with a clear message if it can't be.
+- Fixed some fields being silently dropped when creating or updating devices and connections through the REST API.
+
+# 1.0.0 b671
+- Import your network straight from MikroTik "The Dude".
+- Import from The Dude: upload your dude.db in Settings and CoreBit recreates your maps, devices, links and placements in one step.
+- Bring over the WinBox logins stored on your MikroTik devices — either as a few shared credential profiles, or as per-device credentials when each device has its own login.
+
 # 1.0.0 b670
 - Custom fields: define your own device fields with a name and type (Text, Number, Yes/No, Date, URL, or a Select list). A field is global — define it once and it applies to every device, so it stays consistent in search. Add one directly from a device, or manage them in Settings → Custom Fields.
 - Per-device address: each device now has Address, City, Postal code and Country fields in its Site & Location section — handy when every device sits at a different address.
