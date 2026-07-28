@@ -1,3 +1,21 @@
+# 1.0.0 b728
+== Per-interface bandwidth monitoring, an AI first responder (CoreBot), and a full Incident Manager.==
+- Per-interface traffic monitoring: monitor any interface's bandwidth — utilization % and/or absolute RX/TX thresholds — without needing to draw a link between two devices on a map. Canvas gauges, single-stat widgets and charts can use it as a data source too.
+- CoreBot, an optional AI first responder. When an alarm fires it investigates on its own: groups related alarms into one incident, works out which device is actually at fault versus only affected, checks for reboots and trends, and writes up a conclusion. It joins Operators on Duty and pages whoever's on shift with its verdict, and closes out incidents that resolve themselves automatically. Understands virtual machines, placeholders, and devices used across multiple maps. Off by default — enable it under Settings → AI Assistant.
+- A full Incident Manager: every incident — declared by CoreBot or by hand — gets a real tracked record (title, status, severity, downtime, who declared and resolved it) and a full, live-updating timeline of alarms and CoreBot's own investigation steps. Incidents can be delegated to a colleague like a service ticket, searched and sorted in a proper list, and shown live on the canvas status widget and a toolbar alert badge.
+- The AI assistant and CoreBot can now look up MAC addresses — a device's own interface MACs, a switch's learned MAC address table, or a network-wide search for where a MAC is connected.
+- Some devices could get stuck showing a warning or as offline on the canvas even though they were actually online and healthy. Leftover alerts (from a removed interface, a deleted credential profile, or a metric that stopped reporting) now clear themselves automatically.
+- A gauge or stat widget showing a device's CPU/memory no longer looks "live" once the device goes offline or stale — it now dims and shows a small clock icon, so it's clear the value is frozen at its last reading.
+- An unreachable Proxmox or VMware device could show "no credentials configured" instead of "device unreachable", even with valid credentials the two are now told apart correctly, and the error message correctly names which service is actually unreachable.
+- A vSphere device could show "Offline" together with a very recent "Last Seen" time, which was confusing — Last Seen now only updates when the device was actually reached.
+- Bandwidth alerts no longer repeat every few minutes while a link or interface sits stably in a warning/critical state, and the "all clear" recovery message is now always sent, even if it arrives while a previous alert is still in its cooldown period.
+- Devices reached by hostname instead of an IP address (e.g. a DDNS name) no longer show as permanently offline.
+- Fixed saved reports being lost when restoring a backup, and fixed a backup bug that stored custom-field and credential-profile data incorrectly.
+
+Notes
+- CoreBot and the Incident Manager are part of the Enterprise feature set and free to use during the preview period (purchase within preview period will grant full access forever).
+- If you run CoreBit via Docker, its bundled network is now pinned outside Docker's default address range, avoiding a rare but real conflict with home/office networks that use the 172.16.0.0/12 range.
+
 # 1.0.0 b685
 - The In/Out traffic badge on connections now shows direction spatially: the arrows point along the link the way traffic actually flows on the map (toward whichever device each direction is heading) instead of fixed down/up icons. It matches the flow animation and reads correctly no matter which interface is monitored or how the devices are arranged (above, below, left, right or diagonal). Colours still indicate RX (blue) and TX (green).
 - Traffic direction (In/Out) is now "Auto" by default — reliably detected from the monitored interface and used consistently by the In/Out badge, the Traffic Statistics panel and charts, and the flow animation. On upgrade, the old per-connection direction flips are cleared (they were workarounds for the previous, less reliable detection). If a specific link shows the wrong direction, turn on "Flip RX/TX" for that connection and it swaps the badge, charts and animation together.
