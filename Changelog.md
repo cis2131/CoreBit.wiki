@@ -1,3 +1,8 @@
+# 1.0.0 b798
+- SNMP polling improvements.
+- Prometheus metrics can now use the "Status" display type — map raw values to OK / Warning / Error and alarm on them, the same way SNMP status metrics work. The Prometheus metric editor has been brought in line with the SNMP one: display type, transform, alarm thresholds (or a status value-mapping), a hide-from-display option, and a Browse button to pick metrics from the exporter. Works on both credential profiles and per-device custom credentials.
+- Bulk actions on the Incidents page (admin only): select several incidents — or all of them — and Resolve, Acknowledge, or Delete in one go. Delete is there to clean up incidents left hung by unexpected events
+
 # 1.0.0 b774 
 - Monitor bandwidth on a single interface — no map link required. Until now, bandwidth was measured on a connection drawn between two devices. You can now open any interface (Interface Settings → Monitor traffic) and monitor it directly, with Warning/Critical thresholds on utilization % and/or an absolute RX/TX rate in Mbps/Gbps. The interface becomes the single source of truth for its traffic: a map link can point at it and mirror its live stats and history, so the two never disagree. Canvas gauges, single‑stat tiles and charts can use a monitored interface as their data source, and you can optionally let an interface's breach raise the whole device's status.
 - Alarm on built‑in device vitals — no custom OIDs needed. 
