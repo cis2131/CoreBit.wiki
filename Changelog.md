@@ -1,6 +1,7 @@
 # 1.0.0 b825
 - New "Attention" level for metrics and vitals — a step below Warning for non-critical, informational conditions (e.g. "reboot required", "certificate/licence expired"). Attention never alarms: it doesn't notify on-duty, doesn't open an incident, and doesn't colour the device red/amber. It just writes a log entry and shows a blue (!) on the device (map + Metrics tab). Set it on any custom metric or built-in vital via an "Attention" threshold (numeric) or "Attention values" (status), on the credential profile or the individual device.
-
+- CoreBot incident fix: a resolved incident is no longer re-opened by an unrelated alarm on a device that was only in its blast radius. A resolved incident now re-opens only when the SAME device alarms again with the SAME kind of problem — so, for example, a VM host's harmless "stale → online" status flap no longer resurrects a resolved "reboot required" incident about its guests, and no longer pages on-duty for something already handled.
+- CoreBot can now pull logs from Mikrotik devices to help diagnose outages.
 - Per-volume disk monitoring — servers now track each filesystem individually instead of one overall figure. Set one disk threshold on the credential profile and it applies to every volume (/, /var, C:, D:, …)
 - Probe editor: new "Test now" button — run a probe once with the current settings and see the live result immediately (nothing is saved), including the raw answer (DNS records, HTTP body, TLS certificate, banner) so you can copy the right text into "Expected substring". Added inline guidance to the DNS probe too — how to query a specific DNS server and health-check a resolver.
 - Click a device's icon on the map to open its full details window directly.
