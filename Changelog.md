@@ -1,3 +1,12 @@
+# 1.0.0 b843
+- UniFi Network controller support. Add your UniFi controller (CloudKey, UDM or self-hosted) and CoreBit automatically finds its access points, switches and gateways, shows their live status, CPU/memory/temperature, PoE, connected clients and per-radio details, and draws the links between them for you.
+- Device icon library. Pick from a large built-in icon set, search 1500+ more icons, or upload your own (PNG, SVG or WebP). SVG icons can be given their own light- and dark-theme colours.
+- Device type editor. Rename device types, change their icons, and add your own types (for example an "OPNsense Firewall") that work just like a built-in type.
+- Per-device icons. Give any single device its own icon, with one click to reset back to the type's default.
+- Box element background images. Place a floor plan, rack photo or logo behind your devices on a map, then position devices on top of it.
+- Per-device display size. Show each device on a map as Full, Compact or Minimal. Compact and Minimal nodes expand automatically when you hover them, keeping large maps tidy.
+- Home Assistant add-on. Run CoreBit as a Home Assistant add-on
+
 # 1.0.0 b825
 - New "Attention" level for metrics and vitals — a step below Warning for non-critical, informational conditions (e.g. "reboot required", "certificate/licence expired"). Attention never alarms: it doesn't notify on-duty, doesn't open an incident, and doesn't colour the device red/amber. It just writes a log entry and shows a blue (!) on the device (map + Metrics tab). Set it on any custom metric or built-in vital via an "Attention" threshold (numeric) or "Attention values" (status), on the credential profile or the individual device.
 - CoreBot incident fix: a resolved incident is no longer re-opened by an unrelated alarm on a device that was only in its blast radius. A resolved incident now re-opens only when the SAME device alarms again with the SAME kind of problem — so, for example, a VM host's harmless "stale → online" status flap no longer resurrects a resolved "reboot required" incident about its guests, and no longer pages on-duty for something already handled.
