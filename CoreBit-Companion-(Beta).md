@@ -12,11 +12,11 @@ CoreBit Companion will attempt to log in directly to SSH, RDP or Winbox if possi
 
 The apps for windows, mac and linux can be downloaded here:
 
-[Mac](https://licensing.corebit.ease.dk/companion/corebit-companion-0.2.0-mac-universal.dmg)
+[Mac](https://licensing.corebit.ease.dk/companion/corebit-companion-0.3.0-mac-universal.dmg)
 
-[Windows](https://licensing.corebit.ease.dk/companion/corebit-companion-0.2.0-win-x64-setup.exe)
+[Windows](https://licensing.corebit.ease.dk/companion/corebit-companion-0.3.0-win-x64-setup.exe)
 
-[Linux](https://licensing.corebit.ease.dk/companion/corebit-companion-0.2.0-linux-x86_64.AppImage)
+[Linux](https://licensing.corebit.ease.dk/companion/corebit-companion-0.3.0-linux-x86_64.AppImage)
 
 The apps are in Beta, so they are not signed yet, so if you can't live with that, you will have to wait for final release.
 
