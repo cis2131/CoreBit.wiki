@@ -95,6 +95,73 @@ CoreBit uses **host network mode** to directly access your network for device mo
 
 ---
 
+## Run as a remote probe agent (distributed monitoring)
+
+The **same** Docker image can run as a **headless remote probe agent** — no database, no
+web UI. Deploy one at a branch office, a customer LAN, or anything behind NAT: it connects
+**outbound only** to your main CoreBit server and does the polling from that site.
+
+Set `COREBIT_ROLE=agent` and point it at your server with `COREBIT_SERVER_URL`. No
+`DATABASE_URL` is needed (the agent never touches Postgres):
+
+```bash
+docker run -d \
+  --name corebit-agent \
+  --network host \
+  --restart unless-stopped \
+  -e COREBIT_ROLE=agent \
+  -e COREBIT_SERVER_URL=https://your-corebit-server \
+  -e COREBIT_AGENT_NAME="Branch office" \
+  -e COREBIT_AGENT_SITE="Copenhagen" \
+  -v corebit-agent:/app/data \
+  ghcr.io/cis2131/corebit-docker
+```
+
+Or with Compose:
+
+```yaml
+services:
+  corebit-agent:
+    image: ghcr.io/cis2131/corebit-docker
+    network_mode: host          # so the agent can ping/SNMP-poll the local network
+    restart: unless-stopped
+    environment:
+      COREBIT_ROLE: agent
+      COREBIT_SERVER_URL: https://your-corebit-server
+      COREBIT_AGENT_NAME: "Branch office"   # optional, shown in the UI
+      COREBIT_AGENT_SITE: "Copenhagen"      # optional
+    volumes:
+      - corebit-agent:/app/data
+volumes:
+  corebit-agent:
+```
+
+**Notes:**
+- **Use a persistent volume for `/app/data`.** The agent generates an Ed25519 identity key
+  there on first run; if the volume is lost it re-enrolls as a brand-new agent. (In the
+  container the key dir defaults to `/app/data/agent`.)
+- After it starts, open your main server → **Settings → Monitoring → Remote Agents**. The
+  new agent appears as **unverified**; click **Accept** to bind it (key-based — there's no
+  password or token to paste).
+- Assign devices to the agent with the **"Monitored by"** picker on Add/Edit Device (or pick
+  the agent as the **Scan from** target in the Network Scanner). Their status, alarms,
+  history and graphs behave exactly like locally-monitored devices.
+- `--network host` (or `network_mode: host`) is recommended so the agent can ping and
+  SNMP-poll the site's devices directly.
+- Remote agents are an add-on licensed by agent count.
+
+### Agent environment variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `COREBIT_ROLE=agent` | yes | Runs the container as a headless probe agent (no DB / UI) |
+| `COREBIT_SERVER_URL` | yes | URL of the main CoreBit server the agent reports to |
+| `COREBIT_AGENT_NAME` | no | Friendly name shown in Settings → Remote Agents |
+| `COREBIT_AGENT_SITE` | no | Location/site label shown in the UI |
+| `COREBIT_AGENT_DATA_DIR` | no | Where the identity key is stored (default `/app/data/agent`) |
+
+---
+
 ## Commands
 
 ```bash

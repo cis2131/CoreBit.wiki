@@ -138,3 +138,79 @@ To run CoreBit as Docker image on a Mikrotik device you can install it using the
 
 $corebitinstall
 </code>
+
+== Install as a remote probe agent ==
+
+Instead of a full CoreBit server, a MikroTik at a branch or customer site can run CoreBit as a '''headless remote probe agent''': no database, no web UI. It connects '''outbound only''' to your main CoreBit server and monitors the local network from there, reporting status, metrics, interfaces, traffic, ping and service checks back to the central server. This is a single container (no database container), so it is much lighter than the full install above.
+
+Before running: set the two variables at the top — <code>corebitserver</code> (your main CoreBit server URL) and <code>agentname</code> (a label shown in the UI). After it starts, open your main server → '''Settings → Monitoring → Remote Agents''', where the agent appears as ''unverified'' — click '''Accept''' to bind it (key-based, no password to paste). Remote agents are an add-on licensed by agent count.
+
+<code>
+:global corebitagentinstall do={
+    # ==== EDIT THESE TWO ====
+    :local corebitserver "https://your-corebit-server"
+    :local agentname "Branch office"
+
+    :local corebitserveripre "169.254.124"
+    :local dockerbridge corebitagent
+    :local appdisk
+
+    # check for 7.21 /app support and container mode
+    :if ([:len [/console/inspect path=app request=child as-value]]=0) do={ :error "FAILURE: RouterOS 7.21 with /app support required" }
+    :if [/system/device-mode/get container] do={} else={ :error "FAILURE: device-mode must allow /container" }
+
+    # determine root disk path (same scheme as the server install)
+    :set appdisk [/app settings get disk]
+    :if ([:typeof $appdisk]="nil" || $appdisk="none") do={
+        :local firstdisk [/disk get [find mounted=yes fs~"(btrfs|ext4)" disabled=no] slot]
+        :set appdisk [/terminal/ask preinput=$firstdisk prompt="No 'disk' set in /app/settings\r\nPlease provide the root disk's 'slot' (without starting /):"]
+    }
+    :if ([:len [/disk/find slot=$appdisk]]=0) do={ :error "Install failed - configure a valid disk 'slot'." }
+
+    # remove any existing agent install
+    :put "Removing any existing corebit-agent container..."
+    /container
+    :foreach cid in=[find name~"corebit-agent"] do={ stop $cid; :while ([get $cid stopped]!=true) do={ :delay 1s } }
+    /interface bridge port remove [find bridge=$dockerbridge interface~"veth-corebitagent"]
+    /ip address remove [find interface~"veth-corebitagent-" or address="$corebitserveripre.1/24"]
+    /interface veth remove [find name~"veth-corebitagent"]
+    /container remove [find name~"corebit-agent"]
+    /container envs remove [find list~"corebit-agent"]
+    /ip firewall nat remove [find comment~"corebit-agent"]
+    /interface bridge remove [find name="$dockerbridge"]
+
+    # networking: bridge + veth + outbound masquerade (agent needs OUTBOUND only, so no dst-nat)
+    :put "Configuring networking..."
+    /interface bridge add name=$dockerbridge comment="corebit agent bridge"
+    /ip/address add address="$corebitserveripre.1/24" interface=$dockerbridge
+    /ip firewall nat add comment=corebit-agent-bridge chain=srcnat action=masquerade in-interface=$dockerbridge
+    /interface veth add address="$corebitserveripre.2/24" dhcp=no gateway="$corebitserveripre.1" name=veth-corebitagent
+    /interface bridge port add interface=veth-corebitagent bridge=$dockerbridge
+
+    # agent env variables — NO database, just the role + server URL
+    :put "Adding env variables..."
+    /container envs
+    add key=COREBIT_ROLE list=corebit-agent value=agent
+    add key=COREBIT_SERVER_URL list=corebit-agent value=$corebitserver
+    add key=COREBIT_AGENT_NAME list=corebit-agent value=$agentname
+    add key=COREBIT_AGENT_DATA_DIR list=corebit-agent value="/app/data/agent"
+
+    /container config set tmpdir="/$appdisk/tmp" layer-dir="/$appdisk/apps/layers"
+
+    # single container; persistent /app/data mount keeps the agent's identity key across restarts
+    :put "Adding corebit-agent container..."
+    /container add envlists=corebit-agent interface=veth-corebitagent mount="/$appdisk/apps/corebit-agent/corebit-data:/app/data:rw" name=corebit-agent remote-image=ghcr.io/cis2131/corebit-docker root-dir="/$appdisk/apps/corebit-agent" logging=yes start-on-boot=yes workdir=/app
+
+    /container
+    :delay 5s
+    :foreach cid in=[find name~"corebit-agent"] do={ :put "Starting $[get $cid name]..."; start $cid }
+    :put "\r\n\rDONE\n\tAccept the agent under Settings -> Monitoring -> Remote Agents on $corebitserver"
+}
+
+$corebitagentinstall
+</code>
+
+'''Notes:'''
+* The agent connects '''outbound''' to your server (WebSocket over the same HTTPS URL) — no inbound firewall rule or port-forward is needed, so there is no <code>dst-nat</code> in the agent script.
+* Keep the <code>/app/data</code> mount — the agent stores its Ed25519 identity key there; losing it makes the agent re-enrol as a new one.
+* Give the container a route to the devices you want it to monitor (the bridge masquerade above lets it reach anything the router can reach).
