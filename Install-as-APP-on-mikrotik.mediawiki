@@ -139,6 +139,47 @@ To run CoreBit as Docker image on a Mikrotik device you can install it using the
 $corebitinstall
 </code>
 
+== Updating to the latest version ==
+
+CoreBit is published as the Docker image <code>ghcr.io/cis2131/corebit-docker</code>, and the install script above always uses its latest version. Updating means telling RouterOS to fetch the newest image for the <code>corebit-app</code> container. Your devices, maps, settings and history are stored in the database container (<code>corebit-db</code>) and in the mounted data and backup folders, so they are kept.
+
+'''Warning: do not re-run the install script to update.''' The install script removes the existing containers and creates a '''new''' database password and session secret. PostgreSQL only sets its password when the database is first created, so the new app container would no longer be able to log in to your existing database.
+
+=== 1. Take a backup ===
+
+In CoreBit go to '''Settings → Backup & Restore''', create a backup and '''download''' it to your computer (so a copy exists off the router). If anything goes wrong you can restore from it.
+
+=== 2. Update the app container ===
+
+Newer RouterOS 7 releases have a <code>repull</code> command that downloads the newest image and restarts the container with its existing settings (mounts, environment variables and network are kept). In the RouterOS terminal run:
+
+<code>
+/container/repull corebit-app
+</code>
+
+To check that your RouterOS has the command, type <code>/container/repull ?</code>. If RouterOS answers ''bad command name'', upgrade RouterOS first ('''System → Packages → Check For Updates''', then reboot) and run the command again.
+
+Downloading and extracting the new image takes a few minutes. Follow the progress with:
+
+<code>
+/container/print where name=corebit-app
+</code>
+
+When it has finished, the container should be running again. If it shows as stopped once the download and extraction are done, start it:
+
+<code>
+/container/start corebit-app
+</code>
+
+=== 3. Check the new version ===
+
+The first start after an update can take a little longer, because CoreBit applies any database updates automatically. Then open CoreBit and check '''Settings → Version''': the build number should match the newest release on the [[Changelog]] page.
+
+'''Notes:'''
+* Only update <code>corebit-app</code>. Leave <code>corebit-db</code> as it is — it is pinned to PostgreSQL 16 on purpose, and CoreBit updates never require a new database image.
+* Make sure the container disk has free space for the new image.
+* If you run remote probe agents, update the server first and the agents afterwards (see ''Updating an agent'' below).
+
 == Install as a remote probe agent ==
 
 Instead of a full CoreBit server, a MikroTik at a branch or customer site can run CoreBit as a '''headless remote probe agent''': no database, no web UI. It connects '''outbound only''' to your main CoreBit server and monitors the local network from there, reporting status, metrics, interfaces, traffic, ping and service checks back to the central server. This is a single container (no database container), so it is much lighter than the full install above.
@@ -214,3 +255,13 @@ $corebitagentinstall
 * The agent connects '''outbound''' to your server (WebSocket over the same HTTPS URL) — no inbound firewall rule or port-forward is needed, so there is no <code>dst-nat</code> in the agent script.
 * Keep the <code>/app/data</code> mount — the agent stores its Ed25519 identity key there; losing it makes the agent re-enrol as a new one.
 * Give the container a route to the devices you want it to monitor (the bridge masquerade above lets it reach anything the router can reach).
+
+=== Updating an agent ===
+
+Update an agent the same way as the server, after the server has been updated:
+
+<code>
+/container/repull corebit-agent
+</code>
+
+Do not re-run the agent install script to update it. The agent keeps its identity key in the <code>/app/data</code> mount, so it stays accepted and reconnects to your server by itself once the new image has started. You can confirm it under '''Settings → Monitoring → Remote Agents''' on the main server, where each agent's list row shows the CoreBit build it is running.
