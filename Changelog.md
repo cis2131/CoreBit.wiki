@@ -115,7 +115,19 @@ Monitor devices on other networks — a branch office, a customer site, anything
 - Per-device icons. Give any single device its own icon, with one click to reset back to the type's default.
 - Box element background images. Place a floor plan, rack photo or logo behind your devices on a map, then position devices on top of it.
 - Per-device display size. Show each device on a map as Full, Compact or Minimal. Compact and Minimal nodes expand automatically when you hover them, keeping large maps tidy.
-- Home Assistant add-on. Run CoreBit as a Home Assistant add-on
+- Home Assistant add-on. Run CoreBit as a Home Assistant add-on; CoreBit now recognises when it is running on Home Assistant OS and shows the matching update instructions.
+- DNSSEC probe. Monitor DNSSEC validation and warn before signatures expire.
+- Scanner can set the device type from the credential profile. Separate profiles (for example MikroTik routers vs. switches) can now create devices as the right type automatically.
+
+**Improved**
+- UniFi devices are kept up to date through the controller as the single source of truth, with an optional direct SNMP read for extra metrics.
+- More UniFi detail and history: client and guest counts, experience/satisfaction, PoE watts, radio utilisation, and controller disk health.
+- Disk gauges and per-volume disk figures on the canvas.
+
+**Fixed**
+- Fixed monitored UniFi links showing 0 or flapping to "stale".
+- Fixed connection bandwidth briefly dropping to zero between updates.
+- Improved stability of dynamic VM/host connections and metric alarms.
 
 # 1.0.0 b825
 - New "Attention" level for metrics and vitals — a step below Warning for non-critical, informational conditions (e.g. "reboot required", "certificate/licence expired"). Attention never alarms: it doesn't notify on-duty, doesn't open an incident, and doesn't colour the device red/amber. It just writes a log entry and shows a blue (!) on the device (map + Metrics tab). Set it on any custom metric or built-in vital via an "Attention" threshold (numeric) or "Attention values" (status), on the credential profile or the individual device.
