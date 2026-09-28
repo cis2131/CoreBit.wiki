@@ -1,3 +1,113 @@
+# 1.0.0 b926
+This stable rolls up everything since the last stable (b915): running commands on MikroTik devices (by hand, as metrics, and from the AI assistant), smoother and faster operation on large networks, and more accurate bandwidth graphs.
+
+**New — Run commands on MikroTik devices**
+- A new Run Command window (the terminal icon next to Debug Probe on a MikroTik device) lets admins run RouterOS commands and scripts directly from CoreBit and see the output — no need to open Winbox or SSH. Every run asks for confirmation and is recorded in the device's event log.
+- Save commands you use often as actions in a shared command library (Settings → Credential Profiles → MikroTik). Define each command once and it's available on every MikroTik device, whatever credentials that device uses. Each saved action can require no confirmation, a click, or typing the device name first.
+- Commands that never finish on their own (traceroute, torch, monitor-traffic, bandwidth-test and similar) are blocked with a clear explanation instead of hanging; ping works when you give it a count (for example count=3). Long outputs such as a full interface list now come back complete.
+
+**New — Command-based metrics for MikroTik**
+- Collect a value straight from a RouterOS command as a custom metric — count matching entries (for example, active DHCP leases or established BGP peers) or read a single field — and alarm on it with the same Warning/Critical thresholds as any other metric.
+- Command metrics show up in the device's Custom Metrics with their proper names and values, can be charted over time (optional per metric), and can be used as inputs to calculated metrics together with SNMP values.
+- A "Run once" button lets you test a command metric before saving it — against the device you're editing, or against a reference device when setting it up on a credential profile — and pick the exact field from the result.
+
+**New — AI assistant can read MikroTik devices live (Enterprise preview)**
+- When enabled (Settings → AI Assistant → "AI device command access", admin only, off by default), the AI assistant and CoreBot can run read-only MikroTik commands to answer questions SNMP can't — for example BGP state, whether a route exists, or DHCP leases. The AI can only read, never change anything, and passwords and keys are hidden from it.
+
+**Improved — Performance on large networks**
+- Selecting a device and opening its side panel is much faster on large networks (a calculation that grew with the square of the total number of devices now takes a fraction of a millisecond).
+- Pings now run in the background instead of on CoreBit's main process, and the "ping fallback" checks are sent in small batches, so busy networks with thousands of devices put far less load on the server and the web UI stays responsive. If a fallback ping's result can't be determined for a technical reason, the device's status is kept as it was instead of being marked offline by mistake.
+
+**Fixed**
+- Fixed occasional false spikes in SNMP bandwidth graphs on busy interfaces (readings could briefly jump well above the real traffic).
+- Fixed the Docker healthcheck checking the wrong port, which could report CoreBit as healthy when it wasn't (for example when running with host networking on a port other than 3000).
+- Fixed command metrics showing an internal ID instead of their name, whole numbers showing as "1.00", and command metrics missing from the history chart's metric list.
+
+
+# 1.0.0 b915
+This stable rolls up everything since the last stable (b877): built-in HTTPS, the companion mobile app with push notifications, multi-dataset charts with their own alerting, and a large round of performance and stability work for big installs.
+
+**New — Built-in HTTPS / certificates**
+- CoreBit can now serve HTTPS itself, no reverse proxy required (Settings → Security → HTTPS / Certificates, admin only). Three ways to get a certificate:
+  - Built-in private CA — works completely offline. Install the CA once on your machines (download the .crt/.der, or an iOS/macOS profile) and every browser trusts CoreBit.
+  - Let's Encrypt via DNS — a real public certificate with no inbound ports opened, automated for TelecomX, Cloudflare, PowerDNS and acme-dns.
+  - Bring your own — paste an existing certificate and private key.
+- It runs on the same port as the web UI, so existing links and live updates keep working. Switching HTTPS on or off needs a restart; certificate renewals happen automatically in the background.
+
+**New — Companion mobile app (pairing, security & push)**
+- CoreBit now supports a companion monitoring app for iOS and Android. Pair a phone from Settings → Security → Mobile Apps: generate a QR code (optionally linked to a specific user, read-only, or auto-approved) and scan it in the app. Each device gets its own scoped token — never your web login — and can be approved, edited or revoked at any time.
+- Push notifications follow the user: once a phone is paired and linked to a user, that user's alarms, incidents and CoreBot pages are delivered as push notifications on their phone, using all your existing routing (on-duty, device groups, incident followers) and mute rules.
+- Alerts carry a severity level (colour + priority), so critical pages stand out from informational ones. There's a "Send test push" button per device to confirm delivery.
+- Optional site name on every push, so a phone paired with several servers can tell them apart at a glance.
+- Optional dedicated app connection port (Settings → Security → Mobile Apps): open just that port in your firewall for on-call phones and keep the full web UI on your internal/VPN-only port.
+
+**New — Charts with multiple datasets**
+- A Chart element on a map can now overlay several data sources on one graph. Add datasets (device vitals, connection or interface bandwidth, ping, custom metrics, probes, Prometheus queries), each with its own colour, line width, fill, legend name and a left or right axis — so you can compare mixed units (e.g. CPU % on the left, Mbps on the right) on one chart.
+- Two-line sources (bandwidth In/Out, ping RTT/Loss) get their own second colour, and an optional "mirror" mode that draws the second line below zero (upload above, download below) for a clean up/down view.
+- Axis values are formatted properly (K/M/G, %, ms) and the dataset pickers are searchable.
+
+**New — Alerting on chart widgets**
+- Chart widgets can now raise their own alarm on the first dataset's latest value — set a Warning and/or Critical level, a direction (high = bad or low = bad), and pick notification channels. This is the only way to alarm on a raw Prometheus query on a chart, and it doubles as a per-widget threshold independent of any credential-profile threshold. It reuses the same grace/anti-flap and on-duty routing as gauge and single-stat widgets, and shows a badge on the chart when firing.
+- Turn on "Show threshold lines" to draw dimmed dashed lines on the graph itself at the Warning and Critical levels, so you can see how close the values are to alarming.
+
+**New — Run a service check from a remote agent**
+- A service probe-monitor (TCP, SSL/TLS certificate, DNS, DNSSEC, HTTP, UDP) can now be pointed at a specific remote agent, independent of where its device is monitored — so you can test a service's reachability from another site. Choose the agent in the probe editor.
+
+**New — See where a value stands**
+- Metric bars and history graphs now show the configured alarm thresholds as reference lines/marks (Warning amber, Critical red), so a value's headroom is visible without opening settings. Covers device vitals, per-volume disks, custom metrics, and the incident dashboards.
+- The top-bar status dropdown gained an "Attention" column (informational, below-warning metrics) and now lays the status categories out side by side so large networks are easier to scan.
+
+**Improved — Performance & stability for large installs**
+- Big reduction in database load on large networks: interface data is only written when it actually changes, hardware-library lookups no longer read image data on every probe, and history tables are pruned and (on TimescaleDB) automatically compressed and given retention policies. Typical result on large installs is far less disk churn and reclaimed storage.
+- Fixed a rare UI freeze on very large MikroTik installs caused by a stalled connection spinning the server. Added a database index that was missing on the most frequent status-change write, and made per-device notification lookups and backup writes far cheaper so they no longer stall the server on big networks.
+- Remote-agent devices now poll on their configured interval (they could previously report at half the rate), and a per-agent performance panel (Settings → Monitoring → Remote Agents) shows each agent's uptime, backlog and actual measured probe cadence.
+
+**Fixed**
+- Bandwidth history graphs now show a gap where a poll was missed instead of drawing a straight line across the hole (which looked like invented data). A genuine idle reading of zero still shows as a solid line at zero.
+- History graphs covering more than 7 days no longer error out on servers using TimescaleDB compression.
+- Active Metric Alarms now explains why a value that has dropped below its threshold is still flagged ("recovering — holding until it settles"), instead of looking like a contradiction.
+- CoreBot now automatically closes stale incidents that were left open after a metric was re-mapped to the informational "Attention" level, and does so quietly without a burst of resolve notifications.
+- MultiStat tile alarms now name the specific tile/series that alarmed instead of just the widget title, and a stranded red alarm badge no longer lingers on a tile that has already recovered to green.
+- The PromQL series editor now shows its metrics and re-checks your saved selection as soon as you open it, and keeps your selection stable across container redeploys.
+- The AI assistant can now answer bandwidth questions about a placeholder/upstream/carrier link (it reads the live traffic on the link instead of giving up).
+- The built-in HTTPS redirect now keeps the real port when CoreBit runs on a non-standard port, so you land on the right URL.
+
+
+# 1.0.0 b877
+This stable release rolls up everything from the b872–b877 betas since the last stable (b871).
+
+**New**
+- Remote probe agents now run as a Docker container too (headless — no database, no UI). Deploy one at a branch office, a customer LAN or anything behind NAT, point it at your CoreBit server, and it enrols itself. See the Docker installation guide on the wiki.
+- The AI assistant and CoreBot can now investigate a device monitored by a remote agent — ad-hoc SNMP queries, Prometheus/exporter queries, reading a MikroTik's logs, and the live network tools (ping, TCP port check, DNS lookup, traceroute) all run from the agent's own site. A device on a remote or behind-NAT network is diagnosed from the right place instead of from the central server; if the agent is offline the tool says so.
+- Remote agents now also collect a device's MAC address table, LLDP/CDP neighbours and VLAN inventory — so a switch on a remote network populates its MAC table, neighbours and VLANs exactly like a locally-monitored one.
+- Placeholder map elements can now use a custom icon and the Compact / Minimal canvas display sizes, like any other device. You can also create custom placeholder types (Settings → Icons & Types) that carry their own icon and name.
+- The interface discovery filter now accepts a simple comma-separated list (e.g. "pppoe, vlan, ether1") as an alternative to a regex, and has its own clearly-labelled section on credential profiles.
+
+**Fixed**
+- Fixed Windows (windows_exporter) servers reporting a wildly wrong uptime (e.g. 20000+ days) — uptime is now calculated correctly.
+- Fixed custom device types not applying their icon and label when a device was added or edited from the map — the chosen type is now saved.
+- Fixed a monitored connection losing its clickable status ring when its interface had been renamed from the default name (common on MikroTik).
+- Fixed the geo map in dark mode showing "Map data not yet available" tiles when zoomed in.
+- Fixed a doubled "@" shown in User Management for usernames that are email addresses.
+- Fixed the network scanner reopening with stale settings.
+
+
+# 1.0.0 b871
+**New — Remote probe agents (distributed monitoring)**
+Monitor devices on other networks — a branch office, a customer site, anything behind NAT — by running a lightweight CoreBit agent at the remote location. The agent connects outbound to your server (no inbound firewall rule needed) and does the polling from there, while your main server keeps all the configuration, history, alarms, dashboards and AI in one place.
+
+- One-line install: install CoreBit in agent mode and point it at your server. The agent shows up under Settings → Monitoring → Remote Agents as "unverified" and only starts working after you Accept it — each agent has its own key, so there's no password to paste.
+- Assign any device to an agent with the "Monitored by" picker on Add/Edit Device. Its status, alarms, notifications and history graphs then behave exactly like a locally-monitored device.
+- Everything a local poll does now works from an agent: device status, CPU / memory / disk / custom-metric history, interfaces and IP addresses (IPAM), ping-latency targets, service checks (TCP, SSL/TLS certificate, DNS, DNSSEC, HTTP, UDP), interface bandwidth/traffic, and VMware vSphere & UniFi controller monitoring.
+- Discover and troubleshoot from the remote site: run the Network Scanner from an agent to find and add devices on a network only the agent can reach; browse and pick SNMP or Prometheus/exporter metrics from an agent; and run the full Debug Probe from the agent.
+- Survives outages: the agent keeps measuring during an uplink drop and buffers results locally, then backfills them when the link returns — no gap in history and no false "offline" for the whole site.
+- The agents are monitored too: get alerted when an agent goes offline (routed like any other alarm — notification channels, device groups and on-duty operators), and see a per-agent performance panel showing uptime and each probe's configured interval next to its actual measured timing.
+- Licensed as an add-on: buy an agent count for your server to run that many remote agents.
+
+**Fixed**
+- The Network Scanner reopened still filled with the previous scan's IP range, credential selections and results — it now starts fresh each time you open it.
+
+
 # 1.0.0 b843
 - UniFi Network controller support. Add your UniFi controller (CloudKey, UDM or self-hosted) and CoreBit automatically finds its access points, switches and gateways, shows their live status, CPU/memory/temperature, PoE, connected clients and per-radio details, and draws the links between them for you.
 - Device icon library. Pick from a large built-in icon set, search 1500+ more icons, or upload your own (PNG, SVG or WebP). SVG icons can be given their own light- and dark-theme colours.
