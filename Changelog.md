@@ -1,3 +1,43 @@
+# 1.0.0 b932
+This stable rolls up everything since the last stable (b926): a fix for MikroTik devices stuck in an online/offline loop over Winbox, sturdier custom SNMP metrics, virtual machine addresses in IPAM with migration detection, and new network tools for the AI assistant.
+
+**New — Virtual machine addresses in IPAM**
+- IP addresses used by Proxmox and VMware virtual machines are now shown in IPAM with the virtual machine's name and the host it runs on (click to jump to the host), so addresses in use by VMs no longer look free. IPAM search also finds virtual machines by name.
+- Virtual machines that are also monitored as devices keep their addresses on the device, and manually created IPAM entries are never changed.
+- CoreBit now notices when a virtual machine moves to another host and logs it — between separately monitored hosts, and between ESXi hosts under a vCenter.
+
+**New — Better VMware details**
+- VMware virtual machines now list each network adapter with its port group, MAC address, connection state and IP addresses.
+- Virtual machines on standalone ESXi hosts now show their IP addresses (previously only virtual machines under a vCenter did).
+
+**New — AI assistant network tools**
+- Admins and superusers can ask the AI assistant (and CoreBot) to scan a subnet for active addresses and point out devices CoreBit doesn't monitor yet, and to identify what an unknown device is. Scans are limited to private networks, up to a /22 at a time, and are recorded in the log.
+- The assistant can list every device in a subnet (for example 172.16.10.0/24), including devices whose other interfaces have an address there, and search virtual machines across all Proxmox and VMware hosts by address, name, status, host or operating system.
+
+**New — Metrics and credential profiles**
+- RouterOS command metrics can map values to statuses (for example OK = 1, Warning = 0), the same as SNMP metrics.
+- Copy buttons for SNMP and RouterOS custom metrics and for whole credential profiles, including all their custom checks.
+- Credential profiles are grouped by type, collapsed by default and searchable.
+- RouterOS command and PromQL metrics can be used as variables in At a Glance, text labels and notifications.
+
+**Improved**
+- Custom SNMP metrics that a device doesn't have (for example a PSU sensor on a model without one) are now skipped instead of failing, so one profile works across many different models. Debug Probe shows them as "not available on this device".
+- Devices that don't answer SNMP have their custom SNMP metrics paused for a while instead of slowing every poll, with one clear log message instead of a flood.
+- Winbox polling handles slow routers better, and a warning is logged when a device keeps having its connection reset.
+- Interface link speed can be picked from the Link Types list (with Auto and Custom) for interfaces that don't report one, such as virtual NICs.
+- Interfaces a device no longer reports are shown under a new Stale filter and can be removed.
+- Clicking the traffic icon next to a monitored interface opens the full bandwidth chart with zoom.
+- Stored passwords, SNMP communities and API tokens are no longer sent to the browser or API clients (shown as ********), and downloading backups now requires an administrator.
+
+**Fixed**
+- Fixed MikroTik devices polled over Winbox sometimes getting stuck in an online/offline loop until CoreBit was restarted.
+- Fixed a failed Winbox poll sometimes wiping a device's interface list, or marking the device online with an unknown name.
+- Fixed a single missing SNMP metric making all SNMP v1 metrics fail, and occasional metric failures caused by a single lost network packet.
+- Fixed interfaces without a reported link speed raising false bandwidth alarms.
+- Fixed the * (any other value) setting in status mappings not working.
+- Fixed status metrics sometimes showing the raw value instead of OK, Warning or Error.
+
+
 # 1.0.0 b926
 This stable rolls up everything since the last stable (b915): running commands on MikroTik devices (by hand, as metrics, and from the AI assistant), smoother and faster operation on large networks, and more accurate bandwidth graphs.
 
