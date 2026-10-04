@@ -1,3 +1,49 @@
+# 1.0.0 b947
+This stable rolls up everything since the last stable (b932): the new Scheduled tasks, AI live checks on devices behind remote agents, a GET-only SNMP mode, a smarter network scanner, a reworked chart editor, and steadier polling on large networks.
+
+**New — Scheduled tasks**
+- Settings → Notifications → Scheduled Tasks (admins and superusers): run a task every few minutes, daily, weekly or monthly, in your time zone, and send the result to chosen users, to whoever is on duty, or both. The task name is shown in every message.
+- Template tasks (all editions) send a message with live values: device lists by status, device group or map, open incidents, any device value, and date/time in any format. A Preview button shows the exact message before you save.
+- AI tasks (Enterprise preview) let the AI assistant carry out a task written in your own words — for example "check the firewall rules on the core routers" — and write a report with each finding, its severity and a suggested fix.
+- Each AI run is compared with the previous one: findings are marked new, still open or resolved. Choose to send only when something is wrong, so a clean run stays quiet.
+- AI tasks can open an incident for serious findings and keep it updated on later runs (Enterprise), and they remember notes between runs (for example "this router is known to use a different firewall policy"). You can review, correct or delete those notes.
+- Every run is kept in the task's history. Reports open in the CoreBit app straight from the push message, and the push itself is a short summary (needs the app update).
+
+**New — AI and remote agents**
+- The AI assistant and CoreBot can run the live debug probe, read-only MikroTik commands and network scans on devices behind a remote agent, from that agent's site. Ask to scan "from" an agent.
+- Run Command now works for MikroTik devices monitored by a remote agent. Remote agents must be updated to this version to use these.
+- The AI recognises CoreBit's own server and remote agents in device logs, so CoreBit's own polling (for example failed logins from a wrong stored password) is reported as a credential problem instead of an attack. It can also look up any IP address in CoreBit — devices, virtual machines and IPAM.
+
+**New — SNMP and discovery**
+- SNMP Access Mode "GET only" on SNMP credential profiles and device credentials, for devices that only answer plain SNMP GET requests (for example Snom IP phones). Add the values you want as custom metrics.
+- The network scanner recognises devices that are already in CoreBit by any of their IP or MAC addresses and shows which device they are, and marks the same device found twice in one scan.
+
+**New — Charts and widgets**
+- Every chart dataset uses the same editor and can be collapsed to a one-line summary, so long lists stay tidy. The disk volume picker is available on every dataset.
+- Bandwidth datasets can show In only or Out only.
+- New settings for legend and axis value font size; the legend names each dataset by its device and interface; the hover box shows names and values in separate columns.
+- The interface picker on charts, gauges and single-stat widgets has a device selector and search.
+
+**Improved**
+- Device polling is spread over the polling interval instead of starting every device at once (Settings → "Spread Probes Over"), and the detailed probe (interfaces, MAC tables, VLANs) is spread over its full run interval — steadier traffic monitoring and a more responsive web interface on large networks.
+- Traffic monitoring does fewer database writes and reads each Prometheus server once per cycle instead of once per interface.
+- Faster map with a large device list in the sidebar.
+- New connections: a device with only one port or a default port has it preselected.
+- Incidents opened by a scheduled task show their findings clearly formatted and link the devices they name.
+
+**Fixed**
+- Fixed devices and racks jumping back to their old position when dropped on the map, racks taking seconds to land, and a device jumping away from the mouse after zooming or panning.
+- Fixed devices from another map staying on screen after switching maps; switching maps now also closes the open properties panel.
+- Fixed public map links not loading.
+- Fixed connection port names not showing for MikroTik routers polled over Winbox, and links breaking when a router switched between Winbox and the API.
+- Fixed the Ping chart in Metrics History never showing data.
+- Fixed value transforms (÷10, ÷100, custom formulas and MIB display hints) being ignored for custom SNMP metrics on SNMP devices, and "Hide from Custom Metrics display" not being saved in credential profiles.
+- Fixed assigning a probe to a remote agent always failing.
+- Fixed SNMP devices that don't support bulk requests (for example some printers) showing no interfaces, and traffic not being measured on SNMP v1 devices.
+- Fixed devices with special characters in interface names (for example Windows Server 2012 R2 via windows_exporter) failing to save.
+- Fixed the first chart dataset ignoring "Mirror", "Show Legend" having no effect on charts with several datasets, and chart style changes taking up to 30 seconds to show.
+
+
 # 1.0.0 b932
 This stable rolls up everything since the last stable (b926): a fix for MikroTik devices stuck in an online/offline loop over Winbox, sturdier custom SNMP metrics, virtual machine addresses in IPAM with migration detection, and new network tools for the AI assistant.
 
