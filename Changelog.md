@@ -1,3 +1,40 @@
+# 1.0.0 b967
+This stable rolls up everything since the last stable (b947): automatic links that follow the cabling, a virtual machine flag on devices, an MCP server for AI clients, clearer information about what is failing on a device, and many fixes for large MikroTik networks.
+
+
+**New — Automatic links follow the cabling**
+- On maps with Auto-Create Connections, links found in the switches' MAC tables now stay up to date: when a cable moves to other ports or another device, the link moves with it and the change is logged on the devices. New links are created as they appear, and links not seen for 24 hours are removed.
+- "Rediscover links" on the map refreshes all switches right away and applies what they show. Link changes are also checked shortly after a port comes up or a device comes back online.
+- Map settings have defaults for new automatic links: traffic monitoring and thresholds, bandwidth notifications, bandwidth label, traffic flow animation and link-state logging. Pin a link to keep it fixed.
+- Virtual machines are not linked unless switched on in the map settings, links to stacked devices attach to their stack, and a safety limit holds any background update that would change many links at once.
+
+**New — Virtual machine flag on devices**
+- Devices are recognised as virtual machines automatically (from Proxmox, VMware, node_exporter, MikroTik CHR or the network card) and can be set by hand. A VM badge shows in the device lists, and the device inventory can filter physical and virtual devices.
+
+**New — MCP server for AI clients (Enterprise preview)**
+- AI clients such as Claude Desktop and Claude Code can use CoreBit's tools with an API key — devices, alarms, incidents, metrics and read-only live checks. What a client may do follows the API key's level. Off by default (Settings → MCP Server).
+- For Claude Desktop, download the CoreBit extension from the MCP Server settings, double-click it and enter your API key.
+
+**New — See what is failing on a device**
+- A "Data collection problems" box on the device shows what is failing — for example SNMP not answering, paused command metrics or traffic monitoring not updating — and what to check.
+- Custom metric values that have not been updated for a while are greyed out and show how old they are. Metrics a device does not have (for example a PSU sensor on a model without one) show as "Not available on this device", so one profile can cover several models.
+
+**Improved**
+- Connections: Companion or browser links can be chosen per user, connections of the same type are grouped, web connections open in the Companion, and web tunnels through CoreBit work in Companion web tabs. CoreBit's own login cookies are no longer passed through web tunnels.
+- Event log: a timeline, search and filters, clickable device names, and notifications hidden by default.
+- Ping fallback verification now also feeds each device's ping chart.
+- AI assistant and CoreBot: metric history over time, scheduled tasks respect their own time frame, an unrelated alarm no longer keeps a device's other incidents open, and an overnight outage becomes one incident per network segment.
+- VMware ESXi hosts now list their physical network cards.
+
+**Fixed**
+- Fixed Test Connection for Prometheus data sources always failing (issue #176), and data sources with a username and password not sending them.
+- Fixed false "down" alarms on MikroTik devices when RouterOS command metrics run over Winbox, and the Winbox terminal going silent after a while.
+- Fixed the server running out of memory on large networks while device details were open.
+- Fixed custom SNMP metrics disappearing when a command metric was added to the same profile.
+- Fixed Debug Probe taking minutes on devices that do not answer SNMP.
+- Fixed "Last seen" not updating while the device panel stayed open.
+- A ping that could not run to a result no longer marks a device offline.
+
 # 1.0.0 b947
 This stable rolls up everything since the last stable (b932): the new Scheduled tasks, AI live checks on devices behind remote agents, a GET-only SNMP mode, a smarter network scanner, a reworked chart editor, and steadier polling on large networks.
 
