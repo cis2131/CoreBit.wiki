@@ -1,3 +1,38 @@
+# 1.0.0 b974
+**Important security update — please install as soon as possible.** CoreBit now runs on Node.js 24 (version 24.22.2 or newer), which fixes several security vulnerabilities in Node.js itself, the engine CoreBit runs on. Older Node.js versions are affected, so every installation should update. The update installs the new Node.js automatically.
+
+This stable also rolls up everything since the last stable (b967): automatic links that follow each cable, one incident per machine, MAC addresses for devices that can't report their own, and fixes for CoreBot notifications and MikroTik command metrics.
+
+**Important — Node.js 24**
+- Bare-metal servers and probe agents: the update installs Node.js 24 by itself and then reinstalls CoreBit's dependencies once, so this update takes a few minutes longer than usual.
+- Docker: the new image is built on Node.js 24. Update as usual (docker compose pull && docker compose up -d).
+- The update no longer stops to ask questions while installing system packages (on Ubuntu it could hang on a hidden "restart services" or "kernel upgrade" screen).
+
+**New — Automatic links per cable**
+- A server with two network cards on two ports of the same switch now gets two links instead of one link jumping between them. Links are only joined when they come from the same network card (VLANs, bonds, virtual machines behind one port).
+- Each link follows its own network card. If two cards swap switch ports (for example after hardware work), both links move and a warning on the devices says the ports were swapped.
+- Links no longer move while a device is offline, and a quiet network card keeps its link.
+- Two or more links between the same devices are drawn side by side.
+- After updating, use "Rediscover links" once on maps with automatic links to add the second links right away.
+
+**New — One machine, one incident**
+- CoreBot treats one physical machine as one incident: a server and its iLO, or a host added to CoreBit twice under another name or address. Powering off a server now gives one incident instead of one per device.
+- Muting a device mutes the whole machine (its iLO and its other devices); unmuting unmutes them again.
+- The device panel shows "Same machine as" with the other devices that are the same machine — useful to spot a device that was added twice by mistake.
+
+**New — MAC address for any device**
+- Devices that can't report their own MAC address (ping only, cameras, controllers…) have a "MAC address" field with a "Look up" button. Left empty, CoreBit finds the MAC address in ARP by itself — in its own ARP table and in the monitored routers in the device's subnet.
+- The MAC address is matched against the switches' MAC tables and used for automatic links. When the device later reports it itself (for example after changing it to SNMP), CoreBit switches over automatically.
+- A server's drives (iLO / iDRAC / XCC) are shown in their own "Drives" list instead of in the interface list.
+
+**Fixed**
+- Fixed CoreBot sometimes not sending "resolved" for an incident it had paged about. Everyone who got the "down" message now also gets the "resolved" message.
+- Fixed CoreBot incidents staying open after the devices recovered when a switch port's "up" was not reported.
+- Fixed MikroTik command metrics over Winbox missing fields that RouterOS only shows in "print detail" (for example the MED of BGP advertisements).
+- Fixed MikroTik command metrics over Winbox merging all entries into one on menus without an ID (for example BGP advertisements), which also made a count show 1.
+- Fixed the MAC address found by the network scanner not being saved on the device.
+
+
 # 1.0.0 b967
 This stable rolls up everything since the last stable (b947): automatic links that follow the cabling, a virtual machine flag on devices, an MCP server for AI clients, clearer information about what is failing on a device, and many fixes for large MikroTik networks.
 
