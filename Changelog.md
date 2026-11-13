@@ -1,3 +1,54 @@
+# 1.0.0 b1005
+This stable rolls up everything since the last stable (b974): device configuration backups with version history (MikroTik, Cisco, Aruba/ProCurve, Juniper, Brocade/Ruckus, FortiGate and more), router sets that watch redundant MikroTik routers from the inside, accepted iLO health findings, and a security fix for the AI assistant's device commands. Update as usual — bare-metal from the web interface, Docker with docker compose pull && docker compose up -d. Remote probe agents should be updated too.
+
+**New — Device configuration backups**
+- CoreBit backs up device configurations on a schedule and keeps a version history. A new version is stored only when the configuration really changes, so the history is a list of real changes.
+- See what changed between any two versions, view the full configuration and download it, in the device's new "Config" tab (admins and superusers only).
+- MikroTik devices are backed up over Winbox with their existing credentials. Passwords and keys are left out by default; a device can opt in to include them.
+- Other switches, routers and firewalls are backed up over SSH or Telnet with a new "SSH / Telnet" credential profile: Cisco IOS / NX-OS, Aruba AOS-CX, HPE ProCurve / Aruba AOS-Switch, Juniper, Brocade / Ruckus ICX and Brocade VDX, FortiGate, EdgeOS / VyOS — or your own read-only commands. The platform is detected automatically and can be set per device. The profile has a "Test backup" button.
+- A MikroTik or SNMP credential profile can name the SSH / Telnet profile used for all its devices.
+- SSH host keys are remembered on the first backup; a changed key is refused until you reset it.
+- Very large configurations (for example a 12-switch VDX fabric) keep downloading as long as data flows.
+- Devices monitored by a remote probe agent are backed up from the agent.
+- Reports through the usual notification channels: only on failures, on failures and changes, or a status report after every run — to channels, device groups and the on-duty operators.
+- Turn it on in Settings → Device Config Backups (schedule, retention, notifications, and an overview of every device's last backup).
+
+**New — Router sets (Connectivity, Enterprise preview)**
+- Monitor redundant MikroTik routers from the inside: uplink ping and traceroute per target, BGP sessions and advertisements, OSPF neighbours, default routes and VRRP — over the API or Winbox.
+- Network paths per target with the networks the traffic passes, route-change tracking and a route history, and notes when paths share a single provider.
+- "Show internal hops" shows every internal hop, so you can see which internal path the traffic takes.
+- Devices known to CoreBit on a path are shown by name and open the device with one click — in the path view and on each uplink in the overview.
+- Router-set problems turn the router amber on maps and raise incidents; CoreBot can read router sets.
+
+**New — Hardware health**
+- Accept known BMC health findings (for example a drive with a known fault): Health counts as OK until the finding changes or a new one appears.
+- iLO health detail as a per-component list in the device panel; the Smart Storage Battery is reported.
+
+**New — Other**
+- Search in every long dropdown.
+- Settings uses more of the screen on large displays.
+- Agent and service-probe concurrency can be set in Settings.
+- Map animations pause while panning/zooming, and can be turned off per browser.
+- Companion app: find a device on site by serial, MAC, asset tag or interface IP, with rack and cabling views.
+
+**Security**
+- Fixed AI assistant / MCP device commands showing secrets stored in RouterOS variables, scripts and URLs.
+- Fixed public maps showing data from devices that aren't on the map.
+
+**Fixed**
+- Fixed devices with a wrong password showing as "unreachable" — they now say the login was rejected, and the debug probe shows the real error.
+- Fixed BGP sessions, default routes and VRRP being read wrong for routers connected over Winbox.
+- Fixed command metrics not reading flag values (established, active, running) over Winbox.
+- Fixed false router-set alerts when a router was briefly busy with another check; router-set incidents now include the affected router.
+- Fixed SNMPv3 devices logging failed SNMP logins from the VLAN scan (GitHub #180).
+- Fixed ping processes being left behind when the ping worker stopped (GitHub #181).
+- Fixed remote agents with many devices falling behind (GitHub #178).
+- Fixed automatic links staying after re-cabling.
+- Fixed SNMP devices briefly losing their port list, which made links blink.
+- Fixed the link panel sometimes losing its target port.
+- Fixed the device details tabs running off the edge of the window.
+
+
 # 1.0.0 b974
 **Important security update — please install as soon as possible.** CoreBit now runs on Node.js 24 (version 24.22.2 or newer), which fixes several security vulnerabilities in Node.js itself, the engine CoreBit runs on. Older Node.js versions are affected, so every installation should update. The update installs the new Node.js automatically.
 
