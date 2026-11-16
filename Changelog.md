@@ -1,3 +1,50 @@
+# 1.0.0 b1016
+This stable rolls up everything since the last stable (b1005): a new ping engine that keeps large installations responsive, device maintenance mode and retired devices, config backups that run as one scheduled job with one readable report, and EVE-NG Labs — build test networks, or copies of your own network, in your own EVE-NG server. Update as usual — bare-metal from the web interface, Docker with docker compose pull && docker compose up -d. Remote probe agents should be updated too.
+
+**Important for large installations and Docker**
+- Pings now run from a small helper process and are grouped with fping. This fixes the web interface and API freezing on installations with thousands of devices, and zombie ping processes piling up in Docker.
+- If you set COREBIT_PING_WORKER=0 as a workaround, remove it after updating.
+- Docker: add "init: true" to the CoreBit service in docker-compose.yml (the shipped file has it).
+
+**New — Maintenance mode and retired devices**
+- Put a device in maintenance (now, or a planned window with an end time): it is still monitored, but never alerts or opens incidents, and open incidents are closed when it starts. If it is still down when maintenance ends, you get one notification.
+- Retire a device: it is no longer probed, is hidden from maps, and stays in the device inventory.
+- Devices in maintenance or retired are not listed as offline, stale or warning in the status overview, the map status widget or the device inventory — the inventory has its own "Maintenance / retired" filter.
+- Muting a device now also stops its channel notifications.
+
+**New — Config backups**
+- Backups run as one job at a fixed time: daily, on chosen weekdays, or every few hours. Devices that fail are retried once in the same job, and one report is sent when the job is done.
+- "Run all backups now", and the next run and last job are shown in the backup settings.
+- The email report is a readable table with device, IP address, status and details.
+- "Include passwords and keys" can be set for all devices, for chosen device groups and credential profiles, or per device.
+- Arista EOS configuration backups.
+
+**New — EVE-NG Labs (Enterprise preview)**
+- Connect your EVE-NG server (Pro or Community, including EVE-NG 7) through a CoreBit agent installed on it, and build test networks there from CoreBit: template labs, any nodes of your choice, or a copy of a map or of selected devices.
+- Copies take each device's current configuration and move all addresses into a separate lab range, so nothing clashes with your network. A preview per device shows exactly what will be built first.
+- Copies MikroTik, Arista EOS, Cisco IOS and VyOS/EdgeOS devices. Servers can be emulated as virtual PCs, and switches that can't be copied (for example Brocade VDX) as transparent switches.
+- Each lab becomes a CoreBit map with its devices monitored by the agent (in maintenance, so they never alert). Choose your own lab login password, or let CoreBit generate one.
+- The lab is isolated: management only through the agent, no default route, no internet.
+
+**New — Other**
+- Links between MikroTik devices are drawn automatically from LLDP neighbours.
+- Router sets (Connectivity) work for routers monitored by a remote agent, and read BGP on RouterOS 6.
+- The agent installer can install a second agent on the same server, and uses its own Node.js where needed (for example on EVE-NG servers).
+- A remote agent keeps the name and site you gave it.
+
+**Fixed**
+- Fixed the web interface and API freezing on large installations while devices are pinged.
+- Fixed zombie ping processes piling up in Docker installations.
+- Fixed ping-only devices being marked offline when a ping could not be carried out.
+- Fixed RouterOS 7.18 and newer hanging on some API requests.
+- Fixed LLDP neighbour links being missed when both ends used the same port name.
+- Fixed broadcast addresses and IPv6 loopback showing as device IP addresses from SNMP.
+- Fixed config backups sending many notifications per backup cycle.
+- Fixed MikroTik devices without credentials getting empty login attempts from config backups.
+- Fixed long configuration lines widening the config backups window.
+- Fixed long BGP names overflowing the router boxes on the Connectivity page.
+
+
 # 1.0.0 b1005
 This stable rolls up everything since the last stable (b974): device configuration backups with version history (MikroTik, Cisco, Aruba/ProCurve, Juniper, Brocade/Ruckus, FortiGate and more), router sets that watch redundant MikroTik routers from the inside, accepted iLO health findings, and a security fix for the AI assistant's device commands. Update as usual — bare-metal from the web interface, Docker with docker compose pull && docker compose up -d. Remote probe agents should be updated too.
 
