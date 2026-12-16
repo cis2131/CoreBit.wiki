@@ -1,7 +1,6 @@
 # 1.0.0 b1062
-This stable rolls up everything since the last stable (b1040): CoreBit now receives syslog, with a live log viewer, filter and alert rules and AI help; a new front-panel view of every switch and router; connectivity outages explained at a glance with a report for your provider; a Monitors view of everything CoreBit checks; and graphs that never hide missing data. Update as usual — bare-metal from the web interface, Docker with docker compose pull && docker compose up -d. Remote probe agents should be updated too.
+This stable rolls up everything since the last stable (b1040): CoreBit now receives syslog, with a live log viewer, filter and alert rules and AI help; a new front-panel view of every switch and router; connectivity outages explained at a glance with a report for your provider; a Monitors view of everything CoreBit checks; and graphs that never hide missing data.
 
-**New — Syslog**
 - CoreBit can receive syslog from your routers, switches and servers (Settings → Syslog). Unknown senders are held back until you accept them.
 - Live Syslog viewer with filters, search, a rate chart you can zoom into, and the lines around any line — also as a Syslog tab in each device window.
 - Filter rules: choose log lines CoreBit should not store, for example logins from your monitoring servers. "Don't log lines like this" on a line creates the rule for you.
@@ -18,7 +17,7 @@ This stable rolls up everything since the last stable (b1040): CoreBit now recei
 
 **New — Connectivity outages**
 - Outages are shown at a glance: what was unreachable, from where, for how long, what kept working and where the connection stopped, with a path view before, during and after.
-- A report for your upstream provider, in English or Danish, to copy, download or save as PDF.
+- A report for your upstream provider, to copy, download or save as PDF.
 - "What happened?" asks the AI assistant to explain an outage.
 
 **New — Monitors view**
@@ -37,7 +36,7 @@ This stable rolls up everything since the last stable (b1040): CoreBit now recei
 
 **HTTPS certificates**
 - Admins and the on-duty operators are warned when the HTTPS certificate is about to expire, has expired, or fails to renew.
-- Clearer message when the DNS provider's API token has expired (Telecom X needs a persistent token).
+- Clearer message when the DNS provider's API token has expired.
 
 **Remote agents**
 - Optional wait before "agent offline" alerts, so short blips don't page anyone.
