@@ -1,3 +1,108 @@
+# 1.0.0 b1062
+This stable rolls up everything since the last stable (b1040): CoreBit now receives syslog, with a live log viewer, filter and alert rules and AI help; a new front-panel view of every switch and router; connectivity outages explained at a glance with a report for your provider; a Monitors view of everything CoreBit checks; and graphs that never hide missing data. Update as usual — bare-metal from the web interface, Docker with docker compose pull && docker compose up -d. Remote probe agents should be updated too.
+
+**New — Syslog**
+- CoreBit can receive syslog from your routers, switches and servers (Settings → Syslog). Unknown senders are held back until you accept them.
+- Live Syslog viewer with filters, search, a rate chart you can zoom into, and the lines around any line — also as a Syslog tab in each device window.
+- Filter rules: choose log lines CoreBit should not store, for example logins from your monitoring servers. "Don't log lines like this" on a line creates the rule for you.
+- Alert rules: raise a warning or critical alarm when matching lines arrive — a loop, a router reboot, repeated login failures. The alarms follow the device's notifications and on-duty plan.
+- "Ask AI" on a line explains it and pieces together what happened from the lines around it; the AI assistant and CoreBot can search the syslog.
+- MikroTik routers can be set up to send syslog from their Run Command dialog.
+- Syslog runs separately from monitoring, so a flood of log lines never slows down device probing.
+
+**New — Front panel**
+- A device's Connectivity tab shows its ports drawn like the real switch front: link lights by speed, VLAN colours under each port, what is connected to each port, and port details on click.
+- Click a VLAN to light up the ports that carry it. Renamed MikroTik ports are shown in their real place.
+- Ports with bandwidth monitoring show the bandwidth graph when you hover their icon; the bell or eye on a watched port opens its settings.
+- "Pop out" opens the front panel in a large window, and any known device on the tab opens its own window.
+
+**New — Connectivity outages**
+- Outages are shown at a glance: what was unreachable, from where, for how long, what kept working and where the connection stopped, with a path view before, during and after.
+- A report for your upstream provider, in English or Danish, to copy, download or save as PDF.
+- "What happened?" asks the AI assistant to explain an outage.
+
+**New — Monitors view**
+- The device inventory has a Monitors view: every SSL certificate with days left, service check, interface, metric, router-set uplink and config backup across all devices in one list, filtered by kind, type and problems.
+- The device window has a Properties button for superusers and admins, and the inventory can hide devices in maintenance or retired.
+
+**Missing data is never hidden**
+- Graphs show gaps as wide as the time with no data, and a graph whose data stopped runs on to "now".
+- Current values say "No data since …" instead of showing an old value; gauges and single-stat widgets are dimmed with an explanation when their value is not live.
+- The mobile app shows how old each custom metric value is.
+
+**Weak and busy devices**
+- Per-device polling interval: poll a switch whose CPU can't keep up less often than the rest.
+- Command metrics can run less often, for example for counting routes on a big routing table.
+- Router-set checks leave a busy router alone for a few minutes instead of checking it every few seconds.
+
+**HTTPS certificates**
+- Admins and the on-duty operators are warned when the HTTPS certificate is about to expire, has expired, or fails to renew.
+- Clearer message when the DNS provider's API token has expired (Telecom X needs a persistent token).
+
+**Remote agents**
+- Optional wait before "agent offline" alerts, so short blips don't page anyone.
+
+**Fixes**
+- Fixed device probing that could stop completely when secondary credential profiles are slow or don't answer; they are now checked in parallel.
+- Fixed MikroTik routers that could stop being polled for days ("session busy"), leaving old data and a false offline alarm.
+- Fixed automatic certificate renewal not running after switching to Let's Encrypt until a restart.
+- Fixed remote agents reported offline while still connected, and duplicate "agent offline" alerts.
+- Fixed short outages being shown as route changes when a traceroute was cut while it ran.
+- Fixed "Disable Probing" still polling a device's interface traffic.
+- Fixed multi-line commands and command actions on MikroTik devices failing.
+- Fixed "SNMP is not answering" for a device that answers SNMP but was briefly too busy.
+- Fixed the Debug Probe listing links without traffic monitoring as failing.
+
+
+# 1.0.0 b1040
+This stable rolls up everything since the last stable (b1016): Diagrams — draw.io diagrams inside CoreBit with live device status, connectivity failover advice for router sets, a new AI chat window with saved chats and screenshots, low-traffic alarms, selecting and acting on many devices at once on the map, and a long list of fixes. Update as usual — bare-metal from the web interface, Docker with docker compose pull && docker compose up -d. Remote probe agents should be updated too.
+
+**New — Diagrams (draw.io)**
+- A new Diagrams page with draw.io diagrams of your network, stored in CoreBit and included in backups.
+- draw.io is an optional add-on: an administrator installs it once from the Diagrams page — from GitHub, or by uploading draw.war on servers without internet. CoreBit runs its own copy; nothing is sent to diagrams.net.
+- Make a diagram from a map, from some selected devices, or from a blank page. Devices, links, texts, boxes and floor-plan images come along.
+- The full draw.io editor, with a library of your CoreBit devices and of your map images to drag in.
+- The live view colours devices by status and links by load, shows traffic on links, and opens a device when you click it.
+- Choose how each device type, or a single device, is drawn — from over 9,000 draw.io shapes including Cisco, HPE Aruba and rack equipment, or the device's own uploaded icon.
+- The AI assistant can create diagrams for administrators and superusers: of a map, part of a map, or its own layout of the devices you ask about.
+- Diagrams can be downloaded as .drawio files.
+
+**New — Working with many devices on a map**
+- Hold Option/Alt and drag to select an area — devices, widgets, texts and boxes. Selected items move together.
+- Right-click a selection to start an AI chat about those devices, create a diagram, add them to an EVE-NG lab, copy them to another map (with the links between them), or remove them from the map.
+- A single device's right-click menu can start an AI chat about it.
+
+**New — Connectivity failover (router sets, Enterprise preview)**
+- Describe how a router set fails over — VRRP priorities, BGP filters — and CoreBit tells you when to switch and back, with the exact router change to make (Advise mode; it does not change routers yet).
+- Linked router sets: a branch follows its core routers, so a core that loses its internet moves every branch at once.
+- A safety check reads the routers and warns about settings that would not move the traffic.
+- Faster checks while something is wrong, VRRP changes read from the router's own log, short outages and routes that go down and come back are now shown.
+- The router-set list shows what each set checks and its live state; the diagrams show which router and which path carry the traffic; the set can be edited directly from its view.
+
+**New — AI assistant**
+- A floating chat window with saved chats per user, screenshots and pasted images.
+- CoreBot keeps a shared memory of what it learns about your network, shown on each device.
+- New tools for traffic history, route history and per-volume disk usage.
+
+**New — Alarms and monitoring**
+- Low-traffic alarms: alert when RX or TX on a link or interface falls below a rate, optionally only within a daily time window.
+- Per-device probe scheduling (beta setting): every device gets its own polling time, failed devices are retried quickly and down devices are checked by ping.
+- Probe "Test now" and service scans run from the device's remote agent.
+- Devices in maintenance show a spanner badge on every map and are listed in the status overview.
+
+**Fixes**
+- Fixed CoreBit being stopped by the system during its daily backup on large installations; backups now use far less memory, and bare-metal installs get a memory limit sized to the server.
+- Fixed holes in traffic graphs.
+- Fixed BGP sessions on RouterOS 7.6 being shown as down.
+- Fixed 1 in 256 Winbox logins failing with the right password, and long Winbox lists being cut off.
+- Fixed false "no VRRP master" and false route changes in router sets.
+- Fixed deleted UniFi uplink links coming back.
+- Fixed two different switches being shown as the same machine.
+- Fixed error messages being hidden behind dialogs.
+- Fixed the top-bar search results not scrolling, and the "⋯" menu sometimes missing.
+- Fixed agent installs stopping on Red Hat systems without fping, and the installer not recognising Linux Mint and other derivatives.
+
+
 # 1.0.0 b1016
 This stable rolls up everything since the last stable (b1005): a new ping engine that keeps large installations responsive, device maintenance mode and retired devices, config backups that run as one scheduled job with one readable report, and EVE-NG Labs — build test networks, or copies of your own network, in your own EVE-NG server. Update as usual — bare-metal from the web interface, Docker with docker compose pull && docker compose up -d. Remote probe agents should be updated too.
 
